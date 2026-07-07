@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>아따 광주 - AI 맞춤형 광주 여행 가이드</title>
+    <link rel="stylesheet" href="static/css/recommend.css" />
+    <link rel="stylesheet" href="static/css/sidebar.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  </head>
+  <body>
+    <section id="sidebar">
+      <div class="inner">
+        <button class="home-button" onclick="location.href='/'">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="26"
+            height="26"
+            fill="currentColor"
+            viewBox="0 0 576 512"
+          >
+            <path
+              d="M280.37 148.26L96 300.11V464a16 16 0 0016 16l112-.3a16 16 0 0016-15.7V368a16 16 0 0116-16h64a16 16 0 0116 16v111.9a16 16 0 0016 16.1l112 .3a16 16 0 0016-16V300L295.67 148.26a12.19 12.19 0 00-15.3 0zM573.32 268.35L512 218.54V44a12 12 0 00-12-12h-56a12 12 0 00-12 12v72.61L318.47 43a48 48 0 00-60.94 0L2.61 268.35a12 12 0 00-1.6 17l25.5 31a12 12 0 0017 1.6L64 293.45V464a48 48 0 0048 48h368a48 48 0 0048-48V293.45l20.5 25.53a12 12 0 0017-1.6l25.5-31a12 12 0 00-1.68-17z"
+            />
+          </svg>
+        </button>
+        <div class="menu-toggle" onclick="toggleMenu(this)">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <nav>
+          <ul id="nav-menu">
+            <li>
+              <a href="/recommend" id="nav-home">여행 스타일 기반 코스 추천</a>
+            </li>
+            <li><a href="/festival" id="nav-festival">행사 일정</a></li>
+            <li><a href="/voice" id="nav-voice">문화 관광 음성 서비스</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+    <!-- 메인 페이지 -->
+    <div id="mainPage" class="page active">
+      <div class="main-container">
+        <h1>🎯 아따 전남광주</h1>
+        <p class="subtitle">AI가 추천하는 당신만의 전남광주 여행</p>
+
+        <div class="description">
+          <p>
+            아따! 전남광주에 오신 것을 환영합니다! 간단한 설문만으로 여러분의
+            취향에 딱 맞는 광주 여행 코스를 AI가 추천해드려요.
+          </p>
+        </div>
+
+        <div class="features">
+          <div class="feature-box">
+            <div class="feature-icon">🎭</div>
+            <div class="feature-title">문화·전통</div>
+            <div class="feature-desc">국립아시아문화전당</div>
+          </div>
+
+          <div class="feature-box">
+            <div class="feature-icon">🎨</div>
+            <div class="feature-title">예술·갤러리</div>
+            <div class="feature-desc">광주비엔날레</div>
+          </div>
+
+          <div class="feature-box">
+            <div class="feature-icon">📚</div>
+            <div class="feature-title">역사 탐방</div>
+            <div class="feature-desc">5·18 민주광장</div>
+          </div>
+
+          <div class="feature-box">
+            <div class="feature-icon">🍜</div>
+            <div class="feature-title">미식 여행</div>
+            <div class="feature-desc">송정떡갈비</div>
+          </div>
+
+          <div class="feature-box">
+            <div class="feature-icon">🌲</div>
+            <div class="feature-title">자연·힐링</div>
+            <div class="feature-desc">무등산 국립공원</div>
+          </div>
+
+          <div class="feature-box">
+            <div class="feature-icon">🛍️</div>
+            <div class="feature-title">쇼핑</div>
+            <div class="feature-desc">충장로 거리</div>
+          </div>
+        </div>
+
+        <button class="btn" id="startBtn">여행 시작하기 →</button>
+      </div>
+    </div>
+
+    <!-- 설문 페이지 -->
+    <div id="surveyPage" class="page">
+      <div class="survey-container">
+        <a class="back-link" id="backToHome">← 홈으로 돌아가기</a>
+
+        <h1 class="survey-title">✨ 여행 취향 설문</h1>
+        <p class="intro">
+          몇 가지 질문에 답해주시면, AI가 맞춤형으로 광주 여행 코스를
+          추천해드려요!
+        </p>
+
+        <form id="surveyForm">
+          <!-- 질문 1 -->
+          <div class="question">
+            <div class="question-title">
+              <span class="question-number">1</span>
+              관심있는 여행 스타일을 모두 선택해주세요
+            </div>
+            <div class="checkbox-grid">
+              <div class="option">
+                <input type="checkbox" id="culture" name="style" value="문화" />
+                <label for="culture">🎭 문화·전통</label>
+              </div>
+              <div class="option">
+                <input type="checkbox" id="art" name="style" value="예술" />
+                <label for="art">🎨 예술·갤러리</label>
+              </div>
+              <div class="option">
+                <input type="checkbox" id="history" name="style" value="역사" />
+                <label for="history">📚 역사 탐방</label>
+              </div>
+              <div class="option">
+                <input type="checkbox" id="food" name="style" value="미식" />
+                <label for="food">🍜 미식 여행</label>
+              </div>
+              <div class="option">
+                <input type="checkbox" id="nature" name="style" value="자연" />
+                <label for="nature">🌲 자연·힐링</label>
+              </div>
+              <div class="option">
+                <input
+                  type="checkbox"
+                  id="shopping"
+                  name="style"
+                  value="쇼핑"
+                />
+                <label for="shopping">🛍️ 쇼핑</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- 질문 2 -->
+          <div class="question">
+            <div class="question-title">
+              <span class="question-number">2</span>
+              누구와 함께 여행하시나요?
+            </div>
+            <div class="options">
+              <div class="option">
+                <input type="radio" id="alone" name="companion" value="혼자" />
+                <label for="alone">🙋 혼자</label>
+              </div>
+              <div class="option">
+                <input type="radio" id="couple" name="companion" value="연인" />
+                <label for="couple">💑 연인</label>
+              </div>
+              <div class="option">
+                <input type="radio" id="family" name="companion" value="가족" />
+                <label for="family">👨‍👩‍👧‍👦 가족</label>
+              </div>
+              <div class="option">
+                <input
+                  type="radio"
+                  id="friends"
+                  name="companion"
+                  value="친구"
+                />
+                <label for="friends">👥 친구</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- 질문 3 -->
+          <div class="question">
+            <div class="question-title">
+              <span class="question-number">3</span>
+              선호하는 여행 페이스는?
+            </div>
+            <div class="options">
+              <div class="option">
+                <input type="radio" id="relax" name="energy" value="relax" />
+                <label for="relax">🛋️ 여유롭게 (카페, 실내 중심)</label>
+              </div>
+              <div class="option">
+                <input type="radio" id="normal" name="energy" value="normal" />
+                <label for="normal">🚶 적당히 (실내+야외 균형)</label>
+              </div>
+              <div class="option">
+                <input type="radio" id="active" name="energy" value="active" />
+                <label for="active">🏃 활동적으로 (야외, 등산)</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- 질문 4 -->
+          <div class="question">
+            <div class="question-title">
+              <span class="question-number">4</span>
+              광주에서 머무는 기간은?
+            </div>
+            <div class="options">
+              <div class="option">
+                <input type="radio" id="day1" name="duration" value="1" />
+                <label for="day1">1일 (당일치기)</label>
+              </div>
+              <div class="option">
+                <input type="radio" id="day2" name="duration" value="2" />
+                <label for="day2">2일 (1박 2일)</label>
+              </div>
+              <div class="option">
+                <input type="radio" id="day3" name="duration" value="3" />
+                <label for="day3">3일 (2박 3일)</label>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn">🎯 나만의 여행 코스 받기</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- 결과 페이지 -->
+    <div id="resultPage" class="page">
+      <div class="result-container" id="resultContent"></div>
+    </div>
+
+    <!-- 분석중 모달 -->
+    <div id="loadingModal" class="loading-modal">
+      <div class="loading-content">
+        <div class="spinner"></div>
+        <p>AI가 광주 여행 코스를 추천해드릴게요.<br />잠시만 기다려주세요...</p>
+      </div>
+    </div>
+
+    <script src="//dapi.kakao.com/v2/maps/sdk.js?appkey=7397b3e6830a39485714e437e993298a&libraries=services"></script>
+    <script type="module" src="static/js/recommend.js"></script>
+    <script src="static/js/jquery.min.js"></script>
+    <script src="static/js/jquery.scrollex.min.js"></script>
+    <script src="static/js/jquery.scrolly.min.js"></script>
+    <script src="static/js/browser.min.js"></script>
+    <script src="static/js/breakpoints.min.js"></script>
+    <script src="static/js/util.js"></script>
+    <script src="static/js/main.js"></script>
+  </body>
+</html>

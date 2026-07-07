@@ -1,0 +1,434 @@
+#sidebar {
+  padding: 2.5em 2.5em 0.5em 2.5em;
+  background: #312450;
+  cursor: default;
+  height: 100vh;
+  left: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  position: fixed;
+  text-align: right;
+  top: 0;
+  width: 18em;
+  z-index: 10000;
+}
+
+/* 홈버튼 */
+.home-button {
+  background: none;
+  color: #ffffff;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  z-index: 3;
+}
+
+.home-button:hover {
+  transform: scale(1.08);
+}
+
+#sidebar > .inner {
+  display: -moz-flex;
+  display: -webkit-flex;
+  display: -ms-flex;
+  display: flex;
+  -moz-flex-direction: column;
+  -webkit-flex-direction: column;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  -moz-justify-content: center;
+  -webkit-justify-content: center;
+  -ms-justify-content: center;
+  justify-content: center;
+  -moz-transform: translateY(0);
+  -webkit-transform: translateY(0);
+  -ms-transform: translateY(0);
+  transform: translateY(0);
+  -moz-transition: opacity 1s ease;
+  -webkit-transition: opacity 1s ease;
+  -ms-transition: opacity 1s ease;
+  transition: opacity 1s ease;
+  min-height: 100%;
+  opacity: 1;
+  width: 100%;
+}
+
+body.is-ie #sidebar > .inner {
+  height: 100%;
+}
+
+#sidebar nav > ul {
+  list-style: none;
+  padding: 0;
+}
+
+#sidebar nav > ul > li {
+  -moz-transform: translateY(0);
+  -webkit-transform: translateY(0);
+  -ms-transform: translateY(0);
+  transform: translateY(0);
+  -moz-transition: opacity 0.15s ease, -moz-transform 0.75s ease;
+  -webkit-transition: opacity 0.15s ease, -webkit-transform 0.75s ease;
+  -ms-transition: opacity 0.15s ease, -ms-transform 0.75s ease;
+  transition: opacity 0.15s ease, transform 0.75s ease;
+  margin: 1.5em 0 0 0;
+  opacity: 1;
+  padding: 0;
+  position: relative;
+}
+
+#sidebar nav > ul > li:first-child {
+  margin: 0;
+}
+
+#sidebar nav > ul > li:nth-child(1) {
+  -moz-transition-delay: 0.45s;
+  -webkit-transition-delay: 0.45s;
+  -ms-transition-delay: 0.45s;
+  transition-delay: 0.45s;
+}
+
+#sidebar nav > ul > li:nth-child(2) {
+  -moz-transition-delay: 0.65s;
+  -webkit-transition-delay: 0.65s;
+  -ms-transition-delay: 0.65s;
+  transition-delay: 0.65s;
+}
+
+#sidebar nav > ul > li:nth-child(3) {
+  -moz-transition-delay: 0.85s;
+  -webkit-transition-delay: 0.85s;
+  -ms-transition-delay: 0.85s;
+  transition-delay: 0.85s;
+}
+
+#sidebar nav > ul > li:nth-child(4) {
+  -moz-transition-delay: 1.05s;
+  -webkit-transition-delay: 1.05s;
+  -ms-transition-delay: 1.05s;
+  transition-delay: 1.05s;
+}
+
+#sidebar nav > ul > li:nth-child(5) {
+  -moz-transition-delay: 1.25s;
+  -webkit-transition-delay: 1.25s;
+  -ms-transition-delay: 1.25s;
+  transition-delay: 1.25s;
+}
+
+#sidebar nav > ul > li:nth-child(6) {
+  -moz-transition-delay: 1.45s;
+  -webkit-transition-delay: 1.45s;
+  -ms-transition-delay: 1.45s;
+  transition-delay: 1.45s;
+}
+
+#sidebar nav > ul > li:nth-child(7) {
+  -moz-transition-delay: 1.65s;
+  -webkit-transition-delay: 1.65s;
+  -ms-transition-delay: 1.65s;
+  transition-delay: 1.65s;
+}
+
+#sidebar nav > ul > li:nth-child(8) {
+  -moz-transition-delay: 1.85s;
+  -webkit-transition-delay: 1.85s;
+  -ms-transition-delay: 1.85s;
+  transition-delay: 1.85s;
+}
+
+#sidebar nav > ul > li:nth-child(9) {
+  -moz-transition-delay: 2.05s;
+  -webkit-transition-delay: 2.05s;
+  -ms-transition-delay: 2.05s;
+  transition-delay: 2.05s;
+}
+
+#sidebar nav > ul > li:nth-child(10) {
+  -moz-transition-delay: 2.25s;
+  -webkit-transition-delay: 2.25s;
+  -ms-transition-delay: 2.25s;
+  transition-delay: 2.25s;
+}
+
+#sidebar nav > ul > li:nth-child(11) {
+  -moz-transition-delay: 2.45s;
+  -webkit-transition-delay: 2.45s;
+  -ms-transition-delay: 2.45s;
+  transition-delay: 2.45s;
+}
+
+#sidebar nav > ul > li:nth-child(12) {
+  -moz-transition-delay: 2.65s;
+  -webkit-transition-delay: 2.65s;
+  -ms-transition-delay: 2.65s;
+  transition-delay: 2.65s;
+}
+
+#sidebar nav > ul > li:nth-child(13) {
+  -moz-transition-delay: 2.85s;
+  -webkit-transition-delay: 2.85s;
+  -ms-transition-delay: 2.85s;
+  transition-delay: 2.85s;
+}
+
+#sidebar nav > ul > li:nth-child(14) {
+  -moz-transition-delay: 3.05s;
+  -webkit-transition-delay: 3.05s;
+  -ms-transition-delay: 3.05s;
+  transition-delay: 3.05s;
+}
+
+#sidebar nav > ul > li:nth-child(15) {
+  -moz-transition-delay: 3.25s;
+  -webkit-transition-delay: 3.25s;
+  -ms-transition-delay: 3.25s;
+  transition-delay: 3.25s;
+}
+
+#sidebar nav > ul > li:nth-child(16) {
+  -moz-transition-delay: 3.45s;
+  -webkit-transition-delay: 3.45s;
+  -ms-transition-delay: 3.45s;
+  transition-delay: 3.45s;
+}
+
+#sidebar nav > ul > li:nth-child(17) {
+  -moz-transition-delay: 3.65s;
+  -webkit-transition-delay: 3.65s;
+  -ms-transition-delay: 3.65s;
+  transition-delay: 3.65s;
+}
+
+#sidebar nav > ul > li:nth-child(18) {
+  -moz-transition-delay: 3.85s;
+  -webkit-transition-delay: 3.85s;
+  -ms-transition-delay: 3.85s;
+  transition-delay: 3.85s;
+}
+
+#sidebar nav > ul > li:nth-child(19) {
+  -moz-transition-delay: 4.05s;
+  -webkit-transition-delay: 4.05s;
+  -ms-transition-delay: 4.05s;
+  transition-delay: 4.05s;
+}
+
+#sidebar nav > ul > li:nth-child(20) {
+  -moz-transition-delay: 4.25s;
+  -webkit-transition-delay: 4.25s;
+  -ms-transition-delay: 4.25s;
+  transition-delay: 4.25s;
+}
+
+#sidebar nav a {
+  -moz-transition: color 0.2s ease;
+  -webkit-transition: color 0.2s ease;
+  -ms-transition: color 0.2s ease;
+  transition: color 0.2s ease;
+  border: 0;
+  color: rgba(255, 255, 255, 0.35);
+  display: block;
+  font-size: 0.8em;
+  font-weight: bold;
+  letter-spacing: 0.25em;
+  line-height: 1.75;
+  outline: 0;
+  padding: 1.35em 0;
+  position: relative;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+#sidebar nav a:before,
+#sidebar nav a:after {
+  border-radius: 0.2em;
+  bottom: 0;
+  content: "";
+  height: 0.2em;
+  position: absolute;
+  right: 0;
+  width: 100%;
+}
+
+#sidebar nav a:before {
+  background: #3c2c62;
+}
+
+#sidebar nav a:after {
+  background-image: -moz-linear-gradient(to right, #5e42a6, #b74e91);
+  background-image: -webkit-linear-gradient(to right, #5e42a6, #b74e91);
+  background-image: -ms-linear-gradient(to right, #5e42a6, #b74e91);
+  background-image: linear-gradient(to right, #5e42a6, #b74e91);
+  -moz-transition: max-width 0.2s ease;
+  -webkit-transition: max-width 0.2s ease;
+  -ms-transition: max-width 0.2s ease;
+  transition: max-width 0.2s ease;
+  max-width: 0;
+}
+
+#sidebar nav a:hover {
+  transform: scale(1.08);
+  color: rgba(255, 255, 255, 0.55);
+}
+
+#sidebar nav a.active {
+  color: #ffffff;
+}
+
+#sidebar nav a.active:after {
+  max-width: 100%;
+}
+
+@media screen and (max-width: 1280px) {
+  #sidebar {
+    height: 3.5em;
+    left: 0;
+    line-height: 3.5em;
+    overflow: hidden;
+    padding: 0;
+    text-align: center;
+    top: 0;
+    width: 100%;
+  }
+
+  #sidebar > .inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between; /* 홈 왼쪽, 햄버거 오른쪽 */
+    height: inherit;
+    line-height: inherit;
+  }
+
+  #sidebar nav {
+    height: inherit;
+    line-height: inherit;
+  }
+
+  #sidebar nav ul {
+    display: -moz-flex;
+    display: -webkit-flex;
+    display: -ms-flex;
+    display: flex;
+    height: inherit;
+    line-height: inherit;
+    margin: 0;
+  }
+
+  #sidebar nav ul li {
+    display: block;
+    height: inherit;
+    line-height: inherit;
+    margin: 0 0 0 2em;
+    padding: 0;
+  }
+
+  #sidebar nav a {
+    height: inherit;
+    line-height: inherit;
+    padding: 0;
+  }
+
+  #sidebar nav a:after {
+    background-image: none;
+    background-color: #b74e91;
+  }
+}
+
+/* 기본 사이드바는 그대로 유지 */
+
+@media screen and (max-width: 480px) {
+  #sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    background: #312450;
+    padding: 0.8em 1em;
+    text-align: left;
+    z-index: 9999;
+  }
+
+  /* 내부 flex 방향 변경 */
+  #sidebar > .inner {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between; /* 좌우 끝 */
+    align-items: center;
+    width: 100%;
+  }
+
+  .home-button {
+    flex-shrink: 0; /* 줄어들지 않도록 */
+    margin: 0; /* 여백 제거 */
+    padding: 0;
+    margin-left: 0.5em;
+  }
+
+  /* 네비게이션 숨기고 햄버거 버튼으로 대체 */
+  #sidebar nav ul {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background: #312450;
+    margin-top: 0.5em;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  #sidebar nav ul.show {
+    display: flex;
+  }
+
+  #sidebar nav ul li {
+    margin: 0;
+    padding: 0.7em 0;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  #sidebar nav a {
+    font-size: 1em;
+    letter-spacing: 0.4em;
+    padding: 0;
+    line-height: 1.5;
+  }
+
+  /* 햄버거 버튼 */
+  .menu-toggle {
+    display: block;
+    width: 2em;
+    height: 2em;
+    flex-shrink: 0;
+    margin-left: auto;
+    margin-right: 0.5em;
+    transition: transform 0.3s ease-in-out; /* hover 전환 효과 */
+  }
+
+  .menu-toggle span {
+    display: block;
+    width: 2em; /* 햄버거 폭 */
+    height: 3px;
+    margin: 5px 0;
+    border-radius: 2px;
+    background: white;
+    transition: all 0.3s ease;
+  }
+
+  .menu-toggle:hover {
+    transform: scale(1.2) !important;
+  }
+
+  /* 토글된 상태 */
+  .menu-toggle.active span:nth-child(1) {
+    transform: translate(-50px, 8px) rotate(45deg); /* 왼쪽으로 2px 이동 */
+  }
+  .menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-toggle.active span:nth-child(3) {
+    transform: translate(-50px, -8px) rotate(-45deg); /* 왼쪽으로 2px 이동 */
+  }
+}

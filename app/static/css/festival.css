@@ -1,0 +1,172 @@
+@font-face {
+  font-family: "MaplestoryOTFLight";
+  src: url("https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@2.1/MaplestoryOTFLight.woff")
+    format("woff");
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "MaplestoryOTFBold";
+  src: url("https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@2.1/MaplestoryOTFBold.woff")
+    format("woff");
+  font-weight: 700;
+  font-style: normal;
+}
+
+body {
+  font-family: "MaplestoryOTFLight" !important;
+}
+/* 홈버튼 */
+.home-button {
+  background: none !important;
+  color: #ffffff !important;
+  border: none !important;
+  font-size: 1rem !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+  font-weight: 500 !important;
+  z-index: 3 !important;
+
+  /* main.css 버튼 스타일 덮어쓰기 */
+  height: auto !important;
+  line-height: normal !important;
+}
+
+.home-button:hover {
+  transform: scale(1.08) !important;
+}
+
+.category-tab {
+  margin: 0 5px;
+  border: none;
+  border-radius: 6px;
+  background: #f4d6e6; /* 연한 핑크 */
+  cursor: pointer;
+  font-family: "MaplestoryOTFBold" !important;
+  font-weight: bold;
+  color: #333;
+  transition: background 0.3s;
+}
+
+.category-tab:hover {
+  background: #e8bcd5; /* hover 시 더 진한 핑크 */
+}
+
+.category-tab.active {
+  background-color: #ff69b4; /* 핫핑크 계열 강조 */
+  color: white;
+  border-radius: 6px;
+}
+
+/* 페이지네이션 기본 스타일 */
+#pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.3rem;
+  overflow-x: auto;
+  padding: 0.5rem 0;
+  -webkit-overflow-scrolling: touch; /* 모바일 부드러운 스크롤 */
+}
+
+#pagination button {
+  flex: 0 0 auto;
+  min-width: 32px;
+  height: 32px;
+  font-size: 0.85rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: #f4d6e6 !important;
+  color: #333 !important;
+  cursor: pointer;
+  white-space: nowrap;
+  display: flex; /* flex 적용 */
+  justify-content: center; /* 가로 중앙 */
+  align-items: center; /* 세로 중앙 */
+  transition: background 0.3s, color 0.3s;
+  padding: 0 8px; /* 좌우 여백 */
+}
+
+/* 현재 페이지 강조 */
+#pagination button.active {
+  background-color: #ff69b4 !important; /* 핫핑크 */
+  color: white !important;
+  font-weight: bold;
+  border: 1px solid #ff69b4;
+}
+
+/* hover 효과 */
+#pagination button:hover {
+  background-color: #e8bcd5 !important;
+  color: #000 !important;
+}
+
+/* prev / next 버튼 */
+#pagination button.prev,
+#pagination button.next {
+  background-color: #ffffff !important;
+  color: #333 !important;
+  border: 1px solid #ccc;
+  font-weight: bold;
+}
+
+@media screen and (max-width: 480px) {
+  /* 카테고리 탭 */
+  #category-tabs {
+    display: flex;
+    margin-top: 30px;
+    gap: 0;
+    padding: 0.5rem;
+  }
+
+  .category-tab {
+    flex: 0 0 auto; /* 버튼 크기 고정 */
+    font-size: 0.9rem;
+    padding: 0px 15px !important;
+    border-radius: 8px;
+  }
+
+  button.category-tab {
+    height: 50px; /* 버튼 높이 고정 */
+    display: flex; /* flexbox 적용 */
+    align-items: center; /* 세로 중앙 정렬 */
+    justify-content: center; /* 가로 중앙 정렬 */
+    padding: 0 15px !important; /* 좌우 패딩 */
+    font-size: 0.8rem;
+    border-radius: 8px;
+  }
+
+  /* 이벤트 카드 리스트 */
+  #event-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2열로 변경 */
+    gap: 1rem;
+    padding: 0.5rem;
+    box-sizing: border-box;
+  }
+
+  /* 카드 내부 여백 조정 (필요 시) */
+  #event-list .event-card {
+    padding: 0.8rem;
+    border-radius: 10px;
+  }
+
+  /* 제목 등 폰트 크기 축소 */
+  h3,
+  p {
+    font-size: 0.9rem;
+  }
+
+  #pagination {
+    gap: 0.2rem;
+    padding: 0.3rem 0;
+  }
+
+  #pagination button {
+    min-width: 28px;
+    height: 28px;
+    font-size: 0.75rem;
+    padding: 0 6px;
+  }
+}

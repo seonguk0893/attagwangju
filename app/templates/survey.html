@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<!--
+	Hyperspace by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+  <head>
+    <title>AI기반 문화관광 코스 추천 서비스</title>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <link rel="stylesheet" href="static/css/survey.css" />
+    <link rel="stylesheet" href="static/css/main.css" />
+    <noscript
+      ><link rel="stylesheet" href="static/css/noscript.css"
+    /></noscript>
+  </head>
+  <body class="is-preload">
+    <!-- Sidebar -->
+    <section id="sidebar">
+      <div class="inner">
+        <div class="menu-toggle" onclick="toggleMenu(this)">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <nav>
+          <ul id="nav-menu">
+            <li><a href="/" id="nav-home">여행 스타일 기반 코스 추천</a></li>
+            <li><a href="/festival" id="nav-festival">행사 일정</a></li>
+            <li><a href="/voice" id="nav-voice">문화 관광 음성 서비스</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Wrapper -->
+    <div id="wrapper">
+      <!-- Intro -->
+      <section id="intro" class="wrapper style1 fullscreen fade-up">
+        <div class="inner">
+          <h1>여행 스타일 기반 추천</h1>
+
+          <!-- STEP 1: 성향 질문 -->
+          <div class="step" id="step1">
+            <h2>🧭 여행 성향 질문</h2>
+
+            <label>여행 목적</label>
+            <div id="purpose">
+              <button onclick="selectAnswer('purpose', '휴식')">휴식</button>
+              <button onclick="selectAnswer('purpose', '문화탐방')">
+                문화탐방
+              </button>
+              <button onclick="selectAnswer('purpose', '자연/경관')">
+                자연/경관
+              </button>
+              <button onclick="selectAnswer('purpose', '맛집 투어')">
+                맛집 투어
+              </button>
+            </div>
+
+            <label>관심 분야</label>
+            <div id="interest">
+              <button onclick="selectAnswer('interest', '역사')">역사</button>
+              <button onclick="selectAnswer('interest', '예술')">예술</button>
+              <button onclick="selectAnswer('interest', '액티비티')">
+                액티비티
+              </button>
+              <button onclick="selectAnswer('interest', '쇼핑')">쇼핑</button>
+            </div>
+
+            <label>동행자</label>
+            <div id="companion">
+              <button onclick="selectAnswer('companion', '혼자')">혼자</button>
+              <button onclick="selectAnswer('companion', '가족')">가족</button>
+              <button onclick="selectAnswer('companion', '연인')">연인</button>
+              <button onclick="selectAnswer('companion', '친구')">친구</button>
+            </div>
+
+            <label>활동 선호도</label>
+            <div id="activity">
+              <button onclick="selectAnswer('activity', '1')">1</button>
+              <button onclick="selectAnswer('activity', '2')">2</button>
+              <button onclick="selectAnswer('activity', '3')">3</button>
+              <button onclick="selectAnswer('activity', '4')">4</button>
+              <button onclick="selectAnswer('activity', '5')">5</button>
+            </div>
+
+            <br />
+            <button onclick="analyzePreference()">성향 분석하기</button>
+          </div>
+
+          <!-- STEP 2: 분석 결과 -->
+          <div class="step" id="step2" style="display: none">
+            <h2>📊 성향 분석 결과</h2>
+            <p><strong>추천 성향</strong> 문화탐방 + 맛집형</p>
+            <p><strong>추천 키워드</strong> 전통시장, 미술관, 향토 음식</p>
+            <br />
+            <button onclick="nextStep(3)">추천 일정 확인하기</button>
+          </div>
+
+          <!-- STEP 3: 추천 일정 -->
+          <div class="step" id="step3" style="display: none">
+            <div
+              style="
+                display: flex;
+                flex-direction: column; /* 세로 배치 */
+                align-items: center; /* 수평 중앙 정렬 */
+                justify-content: center; /* 수직 중앙 정렬 (필요 시) */
+                text-align: center;
+                gap: 10px; /* 제목과 버튼 사이 여백 */
+              "
+            >
+              <h2>🗺️ 추천 여행 일정</h2>
+              <button onclick="saveSchedule()">📥 일정 저장</button>
+            </div>
+
+            <div class="box">
+              <h3>1박 2일 일정</h3>
+              <ul>
+                <li>
+                  <strong>Day 1:</strong> 광주 미술관 → 양림동 역사문화마을 →
+                  1913 송정시장
+                </li>
+                <li>
+                  <strong>Day 2:</strong> 무등산 국립공원 → 전통음식 체험관
+                </li>
+              </ul>
+              <!-- 요일별 상세 일정 보기 버튼 -->
+              <button onclick="showDetailSchedule('day1')">
+                Day 1 상세 일정 보기
+              </button>
+              <button onclick="showDetailSchedule('day2')">
+                Day 2 상세 일정 보기
+              </button>
+            </div>
+
+            <div class="box">
+              <h3>당일 일정</h3>
+              <ul>
+                <li>펭귄마을 → 국립아시아문화전당 → 양림동 맛집 투어</li>
+              </ul>
+              <button onclick="showDetailSchedule('oneday')">
+                당일 상세 일정 보기
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 4: 상세 일정 -->
+          <div class="step" id="step4" style="display: none">
+            <h2>📍 상세 일정 정보</h2>
+            <!-- 뒤로가기 -->
+            <button onclick="nextStep(3)">◀</button>
+            <br /><br />
+
+            <!-- Day 1 -->
+            <div class="detail-schedule" id="detail-day1" style="display: none">
+              <div class="box">
+                <h3>광주 미술관</h3>
+                <img
+                  src="https://via.placeholder.com/300x200"
+                  alt="미술관 이미지"
+                />
+                <p>현대미술 작품 전시 및 지역 작가 소개</p>
+                <button>음성 안내 듣기</button>
+                <button>지도에서 보기</button>
+              </div>
+
+              <div class="box">
+                <h3>양림동 역사문화마을</h3>
+                <img
+                  src="https://via.placeholder.com/300x200"
+                  alt="양림동 이미지"
+                />
+                <p>근대 역사와 문화가 어우러진 예술 마을</p>
+                <button>음성 안내 듣기</button>
+                <button>지도에서 보기</button>
+              </div>
+            </div>
+
+            <!-- Day 2 -->
+            <div class="detail-schedule" id="detail-day2" style="display: none">
+              <div class="box">
+                <h3>무등산 국립공원</h3>
+                <img
+                  src="https://via.placeholder.com/300x200"
+                  alt="무등산 이미지"
+                />
+                <p>광주의 상징, 무등산의 아름다운 자연 경관</p>
+                <button>음성 안내 듣기</button>
+                <button>지도에서 보기</button>
+              </div>
+
+              <div class="box">
+                <h3>전통음식 체험관</h3>
+                <img
+                  src="https://via.placeholder.com/300x200"
+                  alt="체험관 이미지"
+                />
+                <p>광주의 향토 음식을 직접 만들고 맛볼 수 있는 체험 공간</p>
+                <button>음성 안내 듣기</button>
+                <button>지도에서 보기</button>
+              </div>
+            </div>
+
+            <!-- 당일 일정 -->
+            <div
+              class="detail-schedule"
+              id="detail-oneday"
+              style="display: none"
+            >
+              <div class="box">
+                <h3>펭귄마을</h3>
+                <img
+                  src="https://via.placeholder.com/300x200"
+                  alt="펭귄마을 이미지"
+                />
+                <p>재활용 예술과 골목 풍경이 어우러진 독특한 마을</p>
+                <button>음성 안내 듣기</button>
+                <button>지도에서 보기</button>
+              </div>
+
+              <div class="box">
+                <h3>국립아시아문화전당</h3>
+                <img
+                  src="https://via.placeholder.com/300x200"
+                  alt="ACC 이미지"
+                />
+                <p>아시아 문화 콘텐츠 전시 및 체험 공간</p>
+                <button>음성 안내 듣기</button>
+                <button>지도에서 보기</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- 분석 중 모달 -->
+        <div
+          id="analyzingModal"
+          style="
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            align-items: center;
+            justify-content: center;
+          "
+        >
+          <div
+            style="
+              background: #ffffff;
+              padding: 40px 40px;
+              border-radius: 24px;
+              box-shadow: 0 0 30px rgba(0, 0, 0, 0.25);
+              text-align: center;
+              max-width: 400px;
+              width: 90%;
+              font-family: 'Segoe UI', sans-serif;
+            "
+          >
+            <div
+              class="spinner"
+              style="
+                border: 8px solid #f0f0f0;
+                border-top: 8px solid #ff99cc;
+                border-radius: 50%;
+                width: 80px;
+                height: 80px;
+                animation: spin 1s linear infinite;
+                margin: 0 auto 30px auto;
+              "
+            ></div>
+            <h3 style="color: black; margin: 0 0 16px; font-size: 22px">
+              성향을 분석 중입니다...
+            </h3>
+            <p style="font-size: 18px; color: #555">
+              AI가 당신의 여행 스타일을 파악하고 있어요!
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Scripts -->
+    <script src="static/js/survey.js"></script>
+    <script src="static/js/jquery.min.js"></script>
+    <script src="static/js/jquery.scrollex.min.js"></script>
+    <script src="static/js/jquery.scrolly.min.js"></script>
+    <script src="static/js/browser.min.js"></script>
+    <script src="static/js/breakpoints.min.js"></script>
+    <script src="static/js/util.js"></script>
+    <script src="static/js/main.js"></script>
+  </body>
+</html>

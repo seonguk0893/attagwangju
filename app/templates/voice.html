@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!--
+	Hyperspace by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+  <head>
+    <title>AI기반 문화관광 코스 추천 서비스</title>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <link rel="stylesheet" href="static/css/main.css" />
+    <link rel="stylesheet" href="static/css/voice.css" />
+    <link rel="stylesheet" href="static/css/sidebar.css" />
+    <noscript
+      ><link rel="stylesheet" href="static/css/noscript.css"
+    /></noscript>
+  </head>
+  <body class="is-preload">
+    <!-- Sidebar -->
+    <section id="sidebar">
+      <div class="inner">
+        <button class="home-button" onclick="location.href='/'">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="26"
+            height="26"
+            fill="currentColor"
+            viewBox="0 0 576 512"
+          >
+            <path
+              d="M280.37 148.26L96 300.11V464a16 16 0 0016 16l112-.3a16 16 0 0016-15.7V368a16 16 0 0116-16h64a16 16 0 0116 16v111.9a16 16 0 0016 16.1l112 .3a16 16 0 0016-16V300L295.67 148.26a12.19 12.19 0 00-15.3 0zM573.32 268.35L512 218.54V44a12 12 0 00-12-12h-56a12 12 0 00-12 12v72.61L318.47 43a48 48 0 00-60.94 0L2.61 268.35a12 12 0 00-1.6 17l25.5 31a12 12 0 0017 1.6L64 293.45V464a48 48 0 0048 48h368a48 48 0 0048-48V293.45l20.5 25.53a12 12 0 0017-1.6l25.5-31a12 12 0 00-1.68-17z"
+            />
+          </svg>
+        </button>
+        <div class="menu-toggle" onclick="toggleMenu(this)">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <nav>
+          <ul id="nav-menu">
+            <li>
+              <a href="/recommend" id="nav-home">여행 스타일 기반 코스 추천</a>
+            </li>
+            <li><a href="/festival" id="nav-festival">행사 일정</a></li>
+            <li><a href="/voice" id="nav-voice">문화 관광 음성 서비스</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <div id="top-message">캐릭터를 눌러 AI와 대화를 시작해보세요!</div>
+
+    <div id="chat-container">
+      <button id="voice-input">
+        <img src="static/images/voice.png" alt="음성 입력" />
+      </button>
+      <div id="loading-message">
+        <span id="loading"></span>
+        <div id="load">대답을 생성중입니다.</div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="static/js/voice.js"></script>
+    <script src="static/js/jquery.min.js"></script>
+    <script src="static/js/jquery.scrollex.min.js"></script>
+    <script src="static/js/jquery.scrolly.min.js"></script>
+    <script src="static/js/browser.min.js"></script>
+    <script src="static/js/breakpoints.min.js"></script>
+    <script src="static/js/util.js"></script>
+    <script src="static/js/main.js"></script>
+  </body>
+</html>

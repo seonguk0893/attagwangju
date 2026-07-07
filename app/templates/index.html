@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>AI가 추천하는 광주 여행 : 아따광주</title>
+
+    <!-- manifest + icon -->
+    <link rel="manifest" href="/manifest.json" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="196x196"
+      href="/static/images/icons/icon-196.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="/static/images/icons/apple-touch-icon-152x152.png"
+    />
+
+    <link rel="icon" href="static/images/favicon.ico" />
+    <link rel="stylesheet" href="static/css/index.css" />
+    <meta name="theme-color" content="#009b68" />
+    <link
+      href="https://cdn.jsdelivr.net/gh/sunn-us/SUIT/fonts/static/woff2/SUIT.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="overlay"></div>
+
+    <div class="main-container">
+      <div class="title-image">
+        <img src="/static/images/new_logo.png" alt="아따광주 로고" />
+      </div>
+      <div class="menu-buttons">
+        <div class="image-button" onclick="location.href='/recommend'">
+          <img src="/static/images/image1.png" alt="코스 추천" />
+          <span>여행 스타일 기반 코스 추천</span>
+        </div>
+
+        <div class="image-button" onclick="location.href='/festival'">
+          <img src="/static/images/image2.png" alt="행사 일정" />
+          <span>행사 일정</span>
+        </div>
+
+        <div class="image-button" onclick="location.href='/voice'">
+          <img src="/static/images/image3.png" alt="음성 서비스" />
+          <span>문화 관광 음성 인식 서비스</span>
+        </div>
+      </div>
+    </div>
+
+    <script src="static/js/index.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker
+          .register("./service-worker.js")
+          .then((registration) => {
+            console.log(
+              "Service Worker registered with scope:",
+              registration.scope
+            );
+          })
+          .catch((error) => {
+            console.log("Service Worker registration failed:", error);
+          });
+      }
+    </script>
+  </body>
+</html>
