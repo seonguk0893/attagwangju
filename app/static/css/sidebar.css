@@ -69,10 +69,18 @@ body.is-ie #sidebar > .inner {
   -webkit-transform: translateY(0);
   -ms-transform: translateY(0);
   transform: translateY(0);
-  -moz-transition: opacity 0.15s ease, -moz-transform 0.75s ease;
-  -webkit-transition: opacity 0.15s ease, -webkit-transform 0.75s ease;
-  -ms-transition: opacity 0.15s ease, -ms-transform 0.75s ease;
-  transition: opacity 0.15s ease, transform 0.75s ease;
+  -moz-transition:
+    opacity 0.15s ease,
+    -moz-transform 0.75s ease;
+  -webkit-transition:
+    opacity 0.15s ease,
+    -webkit-transform 0.75s ease;
+  -ms-transition:
+    opacity 0.15s ease,
+    -ms-transform 0.75s ease;
+  transition:
+    opacity 0.15s ease,
+    transform 0.75s ease;
   margin: 1.5em 0 0 0;
   opacity: 1;
   padding: 0;
@@ -338,7 +346,6 @@ body.is-ie #sidebar > .inner {
 }
 
 /* 기본 사이드바는 그대로 유지 */
-
 @media screen and (max-width: 480px) {
   #sidebar {
     position: fixed;
@@ -430,5 +437,29 @@ body.is-ie #sidebar > .inner {
   }
   .menu-toggle.active span:nth-child(3) {
     transform: translate(-50px, -8px) rotate(-45deg); /* 왼쪽으로 2px 이동 */
+  }
+}
+@media (min-width: 900px) {
+  .home-button {
+    font-size: 1.6rem;
+    margin-left: 30px;
+  }
+
+  .home-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  #sidebar {
+    height: 5rem;
+  }
+
+  #sidebar > .inner {
+    align-items: center;
+  }
+
+  #sidebar nav a {
+    font-size: 1.3rem;
+    padding: 0.5rem 1rem;
   }
 }

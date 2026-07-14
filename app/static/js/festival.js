@@ -59,7 +59,7 @@ function renderPage(page) {
     eventItem.style.cursor = "pointer";
 
     eventItem.innerHTML = `
-      <img src="${event.img}" alt="${event.title}" style="max-width:100%; max-height:230px; width:auto; height:auto; object-fit:contain; border-radius: 6px; display:block; margin:0 auto;" />
+      <img src="${event.img}" alt="${event.title}" style="max-width:100%; max-height:350px; width:auto; height:auto; object-fit:contain; border-radius: 6px; display:block; margin:0 auto;" />
       <h4 style="font-size:1.2rem; margin:0.5rem 0 0.3rem;">${event.title}</h4>
       <p style="margin:0; font-weight:600;">일정: ${event.date}</p>
     `;

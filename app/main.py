@@ -24,10 +24,6 @@ def recommend():
 def festival():
     return render_template("festival.html")
 
-@app.route("/survey")
-def survey():
-    return render_template("survey.html")
-
 @app.route("/voice")
 def voice():
     return render_template("voice.html")

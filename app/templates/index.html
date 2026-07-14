@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
@@ -37,21 +37,25 @@
         <img src="/static/images/new_logo.png" alt="아따광주 로고" />
       </div>
       <div class="menu-buttons">
-        <div class="image-button" onclick="location.href='/recommend'">
+        <div class="image-button" onclick="location.href = '/recommend'">
           <img src="/static/images/image1.png" alt="코스 추천" />
           <span>여행 스타일 기반 코스 추천</span>
         </div>
 
-        <div class="image-button" onclick="location.href='/festival'">
+        <div class="image-button" onclick="location.href = '/festival'">
           <img src="/static/images/image2.png" alt="행사 일정" />
           <span>행사 일정</span>
         </div>
 
-        <div class="image-button" onclick="location.href='/voice'">
+        <div class="image-button" onclick="location.href = '/voice'">
           <img src="/static/images/image3.png" alt="음성 서비스" />
           <span>문화 관광 음성 인식 서비스</span>
         </div>
       </div>
+    </div>
+
+    <div class="bottom-logo">
+      <img src="/static/images/home_logo.png" alt="Home Logo" />
     </div>
 
     <script src="static/js/index.js"></script>
@@ -62,7 +66,7 @@
           .then((registration) => {
             console.log(
               "Service Worker registered with scope:",
-              registration.scope
+              registration.scope,
             );
           })
           .catch((error) => {

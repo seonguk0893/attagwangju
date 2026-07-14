@@ -248,10 +248,18 @@ textarea {
 }
 
 a {
-  -moz-transition: color 0.2s ease, border-bottom-color 0.2s ease;
-  -webkit-transition: color 0.2s ease, border-bottom-color 0.2s ease;
-  -ms-transition: color 0.2s ease, border-bottom-color 0.2s ease;
-  transition: color 0.2s ease, border-bottom-color 0.2s ease;
+  -moz-transition:
+    color 0.2s ease,
+    border-bottom-color 0.2s ease;
+  -webkit-transition:
+    color 0.2s ease,
+    border-bottom-color 0.2s ease;
+  -ms-transition:
+    color 0.2s ease,
+    border-bottom-color 0.2s ease;
+  transition:
+    color 0.2s ease,
+    border-bottom-color 0.2s ease;
   border-bottom: dotted 1px rgba(255, 255, 255, 0.35);
   color: inherit;
   text-decoration: none;
@@ -1964,10 +1972,18 @@ button:after,
   -ms-transform: scale(0.25);
   transform: scale(0.25);
   pointer-events: none;
-  -moz-transition: opacity 0.2s ease, -moz-transform 0.2s ease;
-  -webkit-transition: opacity 0.2s ease, -webkit-transform 0.2s ease;
-  -ms-transition: opacity 0.2s ease, -ms-transform 0.2s ease;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  -moz-transition:
+    opacity 0.2s ease,
+    -moz-transform 0.2s ease;
+  -webkit-transition:
+    opacity 0.2s ease,
+    -webkit-transform 0.2s ease;
+  -ms-transition:
+    opacity 0.2s ease,
+    -ms-transform 0.2s ease;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
   border-radius: 3em;
   content: "";
   height: 100%;
@@ -2111,10 +2127,18 @@ button:hover:active:after,
 }
 
 .features section .icon {
-  -moz-transition: opacity 0.5s ease, -moz-transform 0.5s ease;
-  -webkit-transition: opacity 0.5s ease, -webkit-transform 0.5s ease;
-  -ms-transition: opacity 0.5s ease, -ms-transform 0.5s ease;
-  transition: opacity 0.5s ease, transform 0.5s ease;
+  -moz-transition:
+    opacity 0.5s ease,
+    -moz-transform 0.5s ease;
+  -webkit-transition:
+    opacity 0.5s ease,
+    -webkit-transform 0.5s ease;
+  -ms-transition:
+    opacity 0.5s ease,
+    -ms-transform 0.5s ease;
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
   -moz-transition-delay: 1s;
   -webkit-transition-delay: 1s;
   -ms-transition-delay: 1s;
@@ -3145,10 +3169,18 @@ body.is-ie .spotlights > section {
   -webkit-transform: translateX(0) translateY(0);
   -ms-transform: translateX(0) translateY(0);
   transform: translateX(0) translateY(0);
-  -moz-transition: opacity 1s ease, -moz-transform 1s ease;
-  -webkit-transition: opacity 1s ease, -webkit-transform 1s ease;
-  -ms-transition: opacity 1s ease, -ms-transform 1s ease;
-  transition: opacity 1s ease, transform 1s ease;
+  -moz-transition:
+    opacity 1s ease,
+    -moz-transform 1s ease;
+  -webkit-transition:
+    opacity 1s ease,
+    -webkit-transform 1s ease;
+  -ms-transition:
+    opacity 1s ease,
+    -ms-transform 1s ease;
+  transition:
+    opacity 1s ease,
+    transform 1s ease;
   opacity: 1;
 }
 
@@ -3340,6 +3372,7 @@ table.alt tfoot {
 
 .wrapper.style3 {
   background-color: #b74e91;
+  min-height: 100vh;
 }
 
 .wrapper.style3-alt {
@@ -3392,10 +3425,18 @@ body.is-ie .wrapper.fullscreen {
   -webkit-transform: translateY(0);
   -ms-transform: translateY(0);
   transform: translateY(0);
-  -moz-transition: opacity 1s ease, -moz-transform 1s ease;
-  -webkit-transition: opacity 1s ease, -webkit-transform 1s ease;
-  -ms-transition: opacity 1s ease, -ms-transform 1s ease;
-  transition: opacity 1s ease, transform 1s ease;
+  -moz-transition:
+    opacity 1s ease,
+    -moz-transform 1s ease;
+  -webkit-transition:
+    opacity 1s ease,
+    -webkit-transform 1s ease;
+  -ms-transition:
+    opacity 1s ease,
+    -ms-transform 1s ease;
+  transition:
+    opacity 1s ease,
+    transform 1s ease;
   opacity: 1;
 }
 
@@ -3413,10 +3454,18 @@ body.is-preload .wrapper.fade-up > .inner {
   -webkit-transform: translateY(0);
   -ms-transform: translateY(0);
   transform: translateY(0);
-  -moz-transition: opacity 1s ease, -moz-transform 1s ease;
-  -webkit-transition: opacity 1s ease, -webkit-transform 1s ease;
-  -ms-transition: opacity 1s ease, -ms-transform 1s ease;
-  transition: opacity 1s ease, transform 1s ease;
+  -moz-transition:
+    opacity 1s ease,
+    -moz-transform 1s ease;
+  -webkit-transition:
+    opacity 1s ease,
+    -webkit-transform 1s ease;
+  -ms-transition:
+    opacity 1s ease,
+    -ms-transform 1s ease;
+  transition:
+    opacity 1s ease,
+    transform 1s ease;
   opacity: 1;
 }
 
@@ -3630,6 +3679,7 @@ body.is-preload .wrapper.fade > .inner {
   min-height: 100%;
   opacity: 1;
   width: 100%;
+  justify-content: space-between; /* 홈 왼쪽, 햄버거 오른쪽 */
 }
 
 body.is-ie #sidebar > .inner {
@@ -3646,10 +3696,18 @@ body.is-ie #sidebar > .inner {
   -webkit-transform: translateY(0);
   -ms-transform: translateY(0);
   transform: translateY(0);
-  -moz-transition: opacity 0.15s ease, -moz-transform 0.75s ease;
-  -webkit-transition: opacity 0.15s ease, -webkit-transform 0.75s ease;
-  -ms-transition: opacity 0.15s ease, -ms-transform 0.75s ease;
-  transition: opacity 0.15s ease, transform 0.75s ease;
+  -moz-transition:
+    opacity 0.15s ease,
+    -moz-transform 0.75s ease;
+  -webkit-transition:
+    opacity 0.15s ease,
+    -webkit-transform 0.75s ease;
+  -ms-transition:
+    opacity 0.15s ease,
+    -ms-transform 0.75s ease;
+  transition:
+    opacity 0.15s ease,
+    transform 0.75s ease;
   margin: 1.5em 0 0 0;
   opacity: 1;
   padding: 0;
@@ -3927,6 +3985,26 @@ body.is-preload #sidebar nav ul li {
   #sidebar nav a:after {
     background-image: none;
     background-color: #b74e91;
+  }
+}
+
+@media (min-width: 900px) {
+  .home-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  #sidebar {
+    height: 5rem;
+  }
+
+  .home-button {
+    font-size: 1.6rem;
+  }
+
+  #sidebar nav a {
+    font-size: 1.3rem;
+    padding: 0.5rem 1rem;
   }
 }
 
