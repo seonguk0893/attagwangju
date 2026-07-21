@@ -39,13 +39,33 @@ recognition.onerror = function (event) {
   console.error("음성 인식 오류:", event.error);
 };
 
+// function startVoiceRecognition() {
+//   const voiceButton = document.getElementById("voice-input");
+
+//   // 음성 인식 시작 시 버튼에 active 클래스 추가
+//   voiceButton.classList.add("active");
+
+//   recognition.start(); // 음성 인식 시작
+// }
+
+const TEST_MODE = true;
+
 function startVoiceRecognition() {
   const voiceButton = document.getElementById("voice-input");
 
-  // 음성 인식 시작 시 버튼에 active 클래스 추가
   voiceButton.classList.add("active");
 
-  recognition.start(); // 음성 인식 시작
+  if (TEST_MODE) {
+    sendMessage("광주에서 가족과 함께 갈만한 관광지를 추천해줘");
+
+    setTimeout(() => {
+      voiceButton.classList.remove("active");
+    }, 500);
+
+    return;
+  }
+
+  recognition.start();
 }
 
 recognition.onend = function () {
