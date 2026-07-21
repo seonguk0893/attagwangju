@@ -17,58 +17,48 @@ window.toggleMenu = toggleMenu;
 
 const OLLAMA_API_URL = "/send_message";
 
-let voices = [];
-
-// 🔹 음성 리스트가 준비되면 저장
-window.speechSynthesis.onvoiceschanged = () => {
-  voices = window.speechSynthesis.getVoices();
-};
-
-// 🔹 DOM 로드 후 버튼 클릭 이벤트 설정
 document.addEventListener("DOMContentLoaded", function () {
   const voiceButton = document.getElementById("voice-input");
-  voiceButton.addEventListener("click", () => {
-    // ✅ 모바일 브라우저에서 TTS 허용 트리거 (무음 발화)
-    const trigger = new SpeechSynthesisUtterance("안녕하세요");
-    trigger.volume = 0;
-    trigger.lang = "ko-KR";
-    window.speechSynthesis.speak(trigger);
 
-    // 음성 인식 시작
-    startVoiceRecognition();
-  });
+  voiceButton.addEventListener("click", startVoiceRecognition);
 });
 
-// 🎤 음성 인식 설정
-const recognition = new (window.SpeechRecognition ||
-  window.webkitSpeechRecognition)();
+// 음성 인식 함수
+const recognition = new (
+  window.SpeechRecognition || window.webkitSpeechRecognition
+)();
 recognition.lang = "ko-KR";
 
 recognition.onresult = function (event) {
   const transcript = event.results[0][0].transcript;
-  console.log("🎙️ 음성 인식 결과:", transcript);
+  console.log("음성 인식 결과:", transcript);
   sendMessage(transcript);
 };
 
 recognition.onerror = function (event) {
-  console.error("❌ 음성 인식 오류:", event.error);
+  console.error("음성 인식 오류:", event.error);
 };
 
 function startVoiceRecognition() {
   const voiceButton = document.getElementById("voice-input");
+
+  // 음성 인식 시작 시 버튼에 active 클래스 추가
   voiceButton.classList.add("active");
-  recognition.start();
+
+  recognition.start(); // 음성 인식 시작
 }
 
 recognition.onend = function () {
   const voiceButton = document.getElementById("voice-input");
+
+  // 음성 인식 종료 시 버튼에서 active 클래스 제거
   voiceButton.classList.remove("active");
 };
 
-// 💬 Ollama로 메시지 전송
 function sendMessage(userInput) {
   if (!userInput) return;
 
+  // "대답 생성 중..." 메시지 표시
   const loadingMessage = document.getElementById("loading-message");
   loadingMessage.innerHTML =
     '<span id="loading"></span> <div id="load">대답을 생성중입니다.</div>';
@@ -95,68 +85,84 @@ function sendMessage(userInput) {
         .filter((line) => line.trim() !== "" && !line.includes("🔗"));
 
       let finalText = lines.join(". ");
+
       finalText = finalText
         .replace(/[\p{Emoji_Presentation}\p{Extended_Pictographic}]/gu, "")
         .trim();
 
-      console.log("🤖 챗봇 응답:", finalText);
+      console.log("챗봇 응답:", finalText);
 
-      speakText(finalText);
+      playTTS(finalText);
 
+      // "대답 생성 중..." 메시지 숨기기
       setTimeout(() => {
         loadingMessage.style.display = "none";
       }, 500);
     })
     .catch((error) => {
-      console.error("❌ fetch 오류:", error);
       loadingMessage.textContent = "⚠️ 오류 발생: " + error;
     });
 }
 
-// 🔊 음성 출력 함수
-function speakText(text) {
-  if (!window.speechSynthesis) {
-    console.error("TTS 기능이 지원되지 않는 브라우저입니다.");
-    return;
-  }
+// 전역에서 오디오 객체를 한 번만 생성
+let ttsAudio = new Audio();
+ttsAudio.autoplay = true;
 
-  // 🔹 음성 리스트 확보 (없으면 즉시 갱신 시도)
-  if (voices.length === 0) {
-    voices = window.speechSynthesis.getVoices();
-  }
+// 무음 먼저 재생해 오디오 권한 확보
+document.addEventListener(
+  "click",
+  () => {
+    if (ttsAudio.muted || ttsAudio.paused) {
+      ttsAudio.muted = true;
+      ttsAudio.src = "/static/silence.mp3"; // 짧은 무음 파일 필요
+      ttsAudio.play().catch(() => {});
+    }
+  },
+  { once: true },
+);
 
-  // 🔹 한국어 음성 탐색 (느슨한 조건)
-  const koreanVoice =
-    voices.find((v) => v.lang.startsWith("ko")) ||
-    voices.find((v) => v.lang.includes("KR")) ||
-    voices[0];
+function playTTS(text) {
+  const unitMap = {
+    kg: "킬로그램",
+    g: "그램",
+    km: "킬로미터",
+    m: "미터",
+    cm: "센티미터",
+    mm: "밀리미터",
+    ml: "밀리리터",
+    l: "리터",
+    "℃": "도",
+    "°C": "도",
+    "%": "퍼센트",
+  };
 
-  if (!koreanVoice) {
-    console.warn("⚠️ 한국어 음성을 찾을 수 없습니다. 기본 음성 사용");
-  }
+  let cleanedText = text.replace(
+    /(\d+)\s*[-~]\s*(\d+)\s*(kg|g|km|m|cm|mm|ml|l|℃|°C|%|인치|도)?/g,
+    (_, from, to, unit) =>
+      `${from}에서 ${to}${unitMap[unit] ? " " + unitMap[unit] : unit || ""}`,
+  );
 
-  // 🔹 숫자 점 표기 교정 (1.5 → 1점5)
-  text = text.replace(/([-]?\d+)\.(\d+)/g, "$1 점 $2");
+  cleanedText = cleanedText
+    .replace(/([-]?\d+)\.(\d+)/g, "$1 점 $2")
+    .replace(/[(){}\[\]<>]/g, "")
+    .replace(/[^\w\s가-힣ㄱ-ㅎㅏ-ㅣ]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
 
-  // 🔹 기존 발화 중단
-  window.speechSynthesis.cancel();
-
-  // 🔹 문장 단위 분리
-  const sentences = text
-    .split(/([.!?])/)
-    .filter((s) => s.trim().length > 0 && !/[.!?]/.test(s));
-
-  // 🔹 문장별 자연스러운 발화
-  sentences.forEach((sentence, index) => {
-    const utterance = new SpeechSynthesisUtterance(sentence);
-    utterance.lang = "ko-KR";
-    utterance.voice = koreanVoice;
-    utterance.rate = 1.1;
-    utterance.pitch = 1.1;
-    utterance.volume = 1.0;
-
-    setTimeout(() => {
-      window.speechSynthesis.speak(utterance);
-    }, index * 900);
-  });
+  fetch("/get_tts", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ text: cleanedText }),
+  })
+    .then((res) => {
+      if (!res.ok) throw new Error("TTS 요청 실패");
+      return res.blob();
+    })
+    .then((blob) => {
+      const url = URL.createObjectURL(blob);
+      ttsAudio.src = url;
+      ttsAudio.muted = false;
+      ttsAudio.play();
+    })
+    .catch((err) => console.error("TTS 오류:", err));
 }
