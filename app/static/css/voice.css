@@ -270,3 +270,236 @@
     height: 28px;
   }
 }
+
+/* =========================================================
+    VOICE 페이지 반응형 보정
+    기존 CSS는 유지하고 화면 크기별로 덮어쓰기
+    ========================================================= */
+
+/* ---------------------------------------------------------
+   태블릿 / 일반 가로 화면
+   --------------------------------------------------------- */
+@media screen and (min-width: 769px) and (max-width: 1399px) {
+  #top-message {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    top: 8%;
+    width: 90%;
+    white-space: nowrap;
+  }
+
+  #chat-container {
+    width: 90%;
+    max-width: 1000px;
+    min-height: 75vh;
+    margin: 5vh auto 0;
+    padding: 20px;
+  }
+
+  #chat-container #voice-input img {
+    width: min(65vw, 400px);
+    max-width: 700px;
+  }
+
+  #loading-message {
+    top: 92%;
+    width: min(45vw, 450px);
+    height: 30px;
+  }
+
+  #load {
+    width: min(45vw, 450px);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+  }
+
+  #loading {
+    height: 24px;
+  }
+}
+
+/* ---------------------------------------------------------
+   1080 × 1920 같은 대형 세로 화면
+   --------------------------------------------------------- */
+@media screen and (min-width: 900px) and (orientation: portrait) {
+  #top-message {
+    top: 8%;
+    left: 50%;
+    width: 90%;
+    font-size: clamp(3rem, 5vw, 4rem);
+    white-space: nowrap;
+  }
+
+  #chat-container {
+    width: 90%;
+    max-width: 1000px;
+    min-height: 75vh;
+    margin: 5vh auto 0;
+    padding: 20px;
+  }
+
+  #chat-container #voice-input {
+    top: 50%;
+    left: 50%;
+  }
+
+  #chat-container #voice-input img {
+    width: min(70vw, 750px);
+    max-width: 750px;
+  }
+
+  #loading-message {
+    top: 83%;
+    left: 50%;
+    width: min(46vw, 500px);
+    height: 34px;
+    margin: 0;
+    transform: translateX(-50%);
+  }
+
+  #load {
+    position: absolute;
+    left: 50%;
+    bottom: 48px;
+    width: min(46vw, 500px);
+    margin: 0;
+    transform: translateX(-50%);
+    font-size: clamp(2rem, 3vw, 3rem);
+    text-align: center;
+  }
+
+  #loading {
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 28px;
+  }
+}
+
+/* ---------------------------------------------------------
+   초대형 가로 화면
+   예: 1920 × 1080 / 2560 × 1440
+   --------------------------------------------------------- */
+@media screen and (min-width: 1400px) and (orientation: landscape) {
+  #top-message {
+    top: 7%;
+    left: 50%;
+    width: 90%;
+    font-size: clamp(3rem, 4vw, 4.5rem);
+    white-space: nowrap;
+  }
+
+  #chat-container {
+    width: 90%;
+    max-width: 1600px;
+    min-height: 80vh;
+    margin: 3vh auto 0;
+    padding: 20px;
+  }
+
+  #chat-container #voice-input {
+    top: 50%;
+    left: 50%;
+  }
+
+  #chat-container #voice-input img {
+    width: min(55vw, 700px);
+    max-width: 850px;
+  }
+
+  #loading-message {
+    top: 94%;
+    left: 50%;
+    width: 500px;
+    height: 34px;
+    margin: 0;
+    transform: translateX(-50%);
+  }
+
+  #load {
+    position: absolute;
+    left: 50%;
+    bottom: 48px;
+    width: 500px;
+    margin: 0;
+    transform: translateX(-50%);
+    font-size: 3rem;
+    text-align: center;
+  }
+
+  #loading {
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 28px;
+  }
+}
+
+/* ---------------------------------------------------------
+   모바일
+   --------------------------------------------------------- */
+@media screen and (max-width: 768px) {
+  #chat-container {
+    width: 95%;
+    min-height: 75vh;
+    padding: 10px;
+    margin: 5vh auto 0;
+  }
+
+  #chat-container #voice-input {
+    top: 50%;
+    left: 50%;
+  }
+
+  #chat-container #voice-input img {
+    width: min(85vw, 500px);
+    max-width: 500px;
+  }
+}
+
+/* ---------------------------------------------------------
+   작은 모바일
+   --------------------------------------------------------- */
+@media screen and (max-width: 480px) {
+  #top-message {
+    top: 12%;
+    width: 90%;
+    font-size: clamp(1.8rem, 8vw, 2.2rem);
+    line-height: 1.3;
+    white-space: normal;
+  }
+
+  #chat-container {
+    width: 95%;
+    min-height: 75vh;
+    padding: 8px;
+    margin-top: 8vh;
+  }
+
+  #chat-container #voice-input {
+    top: 50%;
+    left: 50%;
+  }
+
+  #chat-container #voice-input img {
+    width: 85vw;
+    max-width: 430px;
+    margin-top: 30px;
+  }
+
+  #loading-message {
+    top: 82%;
+    width: 80%;
+    max-width: 350px;
+    height: 22px;
+  }
+
+  #loading {
+    height: 16px;
+    border-radius: 6px;
+  }
+
+  #load {
+    width: 90%;
+    bottom: 35px;
+    font-size: 6vw;
+  }
+}

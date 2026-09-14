@@ -204,3 +204,43 @@ body {
     margin-top: 50px;
   }
 }
+
+/* =========================================================
+   초대형 가로 화면 전용
+   ========================================================= */
+@media screen and (min-width: 1400px) and (orientation: landscape) {
+  /* 카테고리 영역 */
+  #category-tabs {
+    transform: none !important;
+
+    width: 100% !important;
+    max-width: 1400px !important;
+
+    margin: 60px auto 40px auto !important;
+    padding: 0 !important;
+
+    box-sizing: border-box;
+  }
+
+  /* 카테고리 버튼 */
+  #category-tabs .category-tab {
+    margin: 0 5px;
+  }
+
+  /* 이벤트 리스트 */
+  #event-list {
+    transform: none !important;
+
+    width: 90% !important;
+    max-width: 1600px !important;
+
+    margin: 0 auto 100px auto !important;
+    padding: 0 !important;
+
+    box-sizing: border-box;
+
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+}

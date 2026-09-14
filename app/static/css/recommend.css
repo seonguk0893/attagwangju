@@ -1,4 +1,3 @@
-/* 🎨 메이플스토리 폰트 3종 등록 */
 @font-face {
   font-family: "MaplestoryOTFLight";
   src: url("https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@2.1/MaplestoryOTFLight.woff")
@@ -15,45 +14,74 @@
   font-style: normal;
 }
 
+/* =========================================================
+RESET
+========================================================= */
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+html,
 body {
-  font-family: "MaplestoryOTFLight";
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  font-family: "MaplestoryOTFLight", sans-serif;
+
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  min-height: 100vh;
+
+  min-height: 100dvh;
+
   overflow-x: hidden;
 }
 
 body.no-scroll {
   overflow: hidden;
-  height: 100vh;
+  height: 100dvh;
 }
 
-/* 페이지 기본 설정 */
+/* =========================================================
+PAGE
+========================================================= */
+
 .page {
   display: none;
-  min-height: 100vh;
+
+  width: 100%;
+  min-height: 100dvh;
+
   padding: 40px 20px;
 }
 
 .page.active {
   display: flex;
+
   justify-content: center;
   align-items: center;
 }
 
-/* 메인 컨테이너 */
+/* =========================================================
+MAIN PAGE
+========================================================= */
+
 .main-container {
+  width: min(92vw, 700px);
+
   background: white;
-  border-radius: 20px;
-  padding: 60px 40px;
+
+  border-radius: 25px;
+
+  padding: clamp(35px, 5vh, 60px) clamp(25px, 4vw, 50px);
+
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+
   text-align: center;
-  max-width: 600px;
+
   animation: fadeIn 0.8s ease-in;
 }
 
@@ -62,107 +90,168 @@ body.no-scroll {
     opacity: 0;
     transform: translateY(30px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
+/* =========================================================
+MAIN TITLE
+========================================================= */
+
 h1 {
-  font-size: 48px;
+  font-size: clamp(32px, 4vw, 48px);
+
   color: #667eea;
+
   margin-bottom: 10px;
+
   font-weight: 600;
+
+  line-height: 1.25;
 }
 
 .subtitle {
-  font-size: 18px;
+  font-size: clamp(16px, 2vw, 20px);
+
   color: #666;
-  margin-bottom: 20px;
+
+  margin-bottom: 10px;
 }
 
 .description {
-  font-size: 16px;
+  font-size: clamp(15px, 1.7vw, 18px);
+
   color: #444;
+
   line-height: 1.8;
-  margin-bottom: 40px;
+
+  margin-bottom: 15px;
+
   text-align: left;
-  padding: 0 20px;
+
+  padding: 0 15px;
 }
 
-/* ✅ features 수정 — 6개 대응 + 반응형 */
+/* =========================================================
+FEATURES
+========================================================= */
+
 .features {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
-  margin-bottom: 20px;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: clamp(12px, 1.5vw, 18px);
+
+  margin-bottom: 25px;
 }
 
 .feature-box {
   background: #f8f9ff;
-  padding: 20px;
-  border-radius: 10px;
-  transition: transform 0.3s ease;
+
+  padding: clamp(18px, 2vw, 25px);
+
+  border-radius: 14px;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .feature-box:hover {
   transform: translateY(-5px);
+
   box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
 }
 
 .feature-icon {
-  font-size: 32px;
+  font-size: clamp(28px, 3vw, 38px);
+
   margin-bottom: 10px;
 }
 
 .feature-title {
-  font-size: 16px;
+  font-size: clamp(15px, 1.5vw, 18px);
+
   font-weight: 600;
+
   color: #333;
+
   margin-bottom: 5px;
 }
 
 .feature-desc {
-  font-size: 13px;
+  font-size: clamp(12px, 1.2vw, 15px);
+
   color: #666;
 }
 
-/* 버튼 */
+/* =========================================================
+BUTTON
+========================================================= */
+
 .btn {
+  width: 100%;
+
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
   color: white;
+
   font-family: "MaplestoryOTFBold";
-  font-size: 20px;
+
+  font-size: clamp(17px, 1.8vw, 22px);
+
   font-weight: 600;
-  padding: 18px 60px;
+
+  padding: clamp(15px, 1.5vw, 20px) clamp(30px, 4vw, 60px);
+
   border: none;
+
   border-radius: 50px;
+
   cursor: pointer;
+
   transition: all 0.3s ease;
+
   box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
 }
 
 .btn:hover {
   transform: translateY(-3px);
+
   box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
 }
 
-/* 설문 페이지 */
+/* =========================================================
+SURVEY PAGE
+========================================================= */
+
 .survey-container {
-  max-width: 700px;
-  width: 100%;
+  width: min(92vw, 800px);
+
   background: white;
-  border-radius: 20px;
-  padding: 40px;
+
+  border-radius: 25px;
+
+  padding: clamp(30px, 4vw, 50px);
+
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
 }
 
 .back-link {
   display: inline-block;
+
   color: #667eea;
+
   text-decoration: none;
+
   margin-bottom: 20px;
-  font-size: 14px;
+
+  font-size: 15px;
+
   cursor: pointer;
 }
 
@@ -172,19 +261,31 @@ h1 {
 
 .survey-title {
   color: #667eea;
+
   margin-bottom: 10px;
-  font-size: 32px;
+
+  font-size: clamp(28px, 3vw, 38px);
 }
 
 .intro {
   color: #666;
+
   margin-bottom: 30px;
-  font-size: 14px;
+
+  font-size: clamp(14px, 1.5vw, 17px);
+
+  line-height: 1.6;
 }
+
+/* =========================================================
+QUESTION
+========================================================= */
 
 .question {
   margin-bottom: 35px;
+
   padding-bottom: 25px;
+
   border-bottom: 1px solid #eee;
 }
 
@@ -193,97 +294,156 @@ h1 {
 }
 
 .question-title {
-  font-size: 18px;
+  font-size: clamp(16px, 1.6vw, 20px);
+
   font-weight: 600;
+
   color: #333;
+
   margin-bottom: 15px;
+
+  line-height: 1.5;
 }
 
 .question-number {
-  display: inline-block;
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
   background: #667eea;
+
   color: white;
-  width: 28px;
-  height: 28px;
+
+  width: clamp(28px, 2.5vw, 34px);
+  height: clamp(28px, 2.5vw, 34px);
+
   border-radius: 50%;
+
   text-align: center;
-  line-height: 28px;
-  font-size: 14px;
+
+  font-size: clamp(13px, 1.2vw, 16px);
+
   margin-right: 10px;
 }
 
+/* =========================================================
+OPTIONS
+========================================================= */
+
 .options {
   display: grid;
+
+  grid-template-columns: 1fr;
+
   gap: 10px;
 }
 
 .checkbox-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
   gap: 10px;
 }
 
 .option {
   display: flex;
+
   align-items: center;
-  padding: 15px;
+
+  min-height: 55px;
+
+  padding: clamp(12px, 1.2vw, 17px);
+
   border: 2px solid #eee;
+
   border-radius: 10px;
+
   cursor: pointer;
+
   transition: all 0.3s ease;
 }
 
 .option:hover {
   border-color: #667eea;
+
   background: #f8f9ff;
 }
 
 .option.selected {
   border-color: #667eea;
+
   background: #f8f9ff;
 }
 
 .option input[type="checkbox"],
 .option input[type="radio"] {
+  flex-shrink: 0;
+
   width: 20px;
   height: 20px;
+
   margin-right: 12px;
+
   cursor: pointer;
+
   accent-color: #667eea;
 }
 
 .option label {
   flex: 1;
+
   cursor: pointer;
-  font-size: 15px;
+
+  font-size: clamp(14px, 1.3vw, 17px);
+
   color: #333;
+
+  line-height: 1.4;
 }
 
-/* 결과 페이지 */
+/* =========================================================
+RESULT PAGE
+========================================================= */
+
 .result-container {
-  max-width: 900px;
-  width: 100%;
+  width: min(92vw, 1000px);
 }
+
+/* =========================================================
+RESULT HEADER
+========================================================= */
 
 .header {
   background: white;
+
   border-radius: 20px;
-  padding: 40px;
+
+  padding: clamp(30px, 4vw, 45px);
+
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+
   margin-bottom: 30px;
+
   text-align: center;
 }
 
 .summary {
   color: #666;
-  font-size: 16px;
+
+  font-size: clamp(14px, 1.5vw, 17px);
+
   margin-top: 15px;
 }
 
 .summary-stats {
   display: flex;
+
   justify-content: center;
-  gap: 30px;
+
+  gap: clamp(20px, 4vw, 50px);
+
   margin-top: 20px;
 }
 
@@ -292,62 +452,103 @@ h1 {
 }
 
 .stat-number {
-  font-size: 28px;
+  font-size: clamp(25px, 2.5vw, 32px);
+
   font-weight: 700;
+
   color: #667eea;
 }
 
 .stat-label {
-  font-size: 14px;
+  font-size: clamp(12px, 1.2vw, 15px);
+
   color: #666;
+
   margin-top: 5px;
 }
 
+/* =========================================================
+DAY SECTION
+========================================================= */
+
 .day-section {
   background: white;
+
   border-radius: 20px;
-  padding: 30px;
+
+  padding: clamp(22px, 3vw, 35px);
+
   margin-bottom: 20px;
+
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
 .day-title {
-  font-size: 24px;
+  font-size: clamp(21px, 2.2vw, 28px);
+
   font-weight: 700;
+
   color: #667eea;
+
   margin-bottom: 20px;
+
   display: flex;
+
   align-items: center;
 }
 
 .day-number {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
   color: white;
-  width: 80px;
-  height: 80px;
+
+  width: clamp(60px, 5vw, 80px);
+
+  height: clamp(60px, 5vw, 80px);
+
   border-radius: 50%;
+
   display: flex;
+
   align-items: center;
   justify-content: center;
+
   margin-right: 15px;
-  font-size: 20px;
+
+  font-size: clamp(16px, 1.5vw, 20px);
+
+  flex-shrink: 0;
 }
 
 .day-duration {
-  font-size: 20px;
+  font-size: clamp(17px, 1.7vw, 21px);
+
   font-weight: 700;
+
   color: #667eea;
+
   margin-bottom: 20px;
+
   display: flex;
+
   align-items: center;
 }
 
+/* =========================================================
+SPOT CARD
+========================================================= */
+
 .spot-card {
   background: #f8f9ff;
+
   border-radius: 12px;
-  padding: 20px;
+
+  padding: clamp(16px, 2vw, 22px);
+
   margin-bottom: 15px;
+
   border-left: 4px solid #667eea;
+
   transition: transform 0.2s ease;
 }
 
@@ -357,167 +558,283 @@ h1 {
 
 .spot-header {
   display: flex;
+
   justify-content: space-between;
+
   align-items: center;
+
+  gap: 15px;
+
   margin-bottom: 10px;
 }
 
 .spot-name {
-  font-size: 20px;
+  font-size: clamp(18px, 1.8vw, 22px);
+
   font-weight: 600;
+
   color: #333;
 }
 
 .spot-duration {
+  flex-shrink: 0;
+
   background: #667eea;
+
   color: white;
+
   padding: 5px 12px;
+
   border-radius: 20px;
-  font-size: 13px;
+
+  font-size: clamp(12px, 1.1vw, 14px);
 }
 
 .spot-description {
   color: #666;
-  font-size: 14px;
+
+  font-size: clamp(13px, 1.3vw, 16px);
+
   margin-bottom: 10px;
+
   line-height: 1.6;
 }
 
 .spot-tags {
   display: flex;
+
   gap: 8px;
+
   flex-wrap: wrap;
 }
 
 .tag {
   background: white;
+
   color: #667eea;
+
   padding: 4px 10px;
+
   border-radius: 15px;
-  font-size: 12px;
+
+  font-size: clamp(11px, 1vw, 13px);
+
   border: 1px solid #667eea;
 }
 
 .spot-address {
   color: #999;
-  font-size: 13px;
+
+  font-size: clamp(12px, 1.1vw, 14px);
+
   margin-top: 8px;
 }
 
 .spot-categories {
   margin-top: 10px;
+
   font-size: 14px;
+
   display: flex;
+
   flex-wrap: wrap;
-  gap: 6px; /* 카테고리 간 간격 */
+
+  gap: 6px;
 }
 
 .spot-categories span {
-  background-color: #dcd6f7; /* 연보라 배경 */
-  color: #5036c2; /* 진한 보라 글자 */
+  background-color: #dcd6f7;
+
+  color: #5036c2;
+
   padding: 4px 10px;
+
   border-radius: 14px;
+
   font-size: 12px;
+
   font-weight: 500;
+
   white-space: nowrap;
+
   transition:
     transform 0.2s,
     box-shadow 0.2s;
 }
 
+/* =========================================================
+DETAIL MODAL
+========================================================= */
+
 .spot-detail-modal {
   display: none;
+
   position: fixed;
-  top: 0;
-  left: 0;
+
+  inset: 0;
+
   width: 100%;
   height: 100%;
+
   background: rgba(0, 0, 0, 0.5);
+
   justify-content: center;
+
   align-items: center;
+
   z-index: 9999;
+
+  padding: 20px;
 }
 
 .spot-detail-modal .modal-content {
   background: white;
-  padding: 20px;
+
+  padding: clamp(20px, 3vw, 30px);
+
   border-radius: 16px;
-  width: 90%;
-  max-width: 400px;
+
+  width: min(90vw, 500px);
+
+  max-height: 90dvh;
+
+  overflow-y: auto;
 }
+
 .close-btn {
   float: right;
+
   cursor: pointer;
+
   font-size: 24px;
 }
 
+#detailImg {
+  width: 100%;
+
+  height: clamp(180px, 25vw, 280px);
+
+  object-fit: cover;
+
+  border-radius: 10px;
+
+  margin-bottom: 10px;
+}
+
+#spotDetailModal .modal-content h2 {
+  margin-bottom: 12px;
+}
+
+#spotDetailModal .modal-content p {
+  margin-bottom: 10px;
+}
+
+#spotDetailModal .modal-content #detailTags {
+  margin: 12px 0;
+}
+
+/* =========================================================
+RESTAURANT
+========================================================= */
+
 .restaurant-section {
   background: white;
+
   border-radius: 20px;
-  padding: 30px;
+
+  padding: clamp(22px, 3vw, 35px);
+
   margin-bottom: 20px;
+
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
 .section-title {
-  font-size: 24px;
+  font-size: clamp(21px, 2.2vw, 28px);
+
   font-weight: 700;
+
   color: #667eea;
+
   margin-bottom: 20px;
 }
 
 .restaurant-grid {
   display: grid;
+
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
   gap: 15px;
 }
 
 .restaurant-card {
   background: #f8f9ff;
+
   border-radius: 12px;
-  padding: 20px;
+
+  padding: clamp(16px, 2vw, 22px);
+
   text-align: center;
 }
 
 .restaurant-name {
-  font-size: 18px;
+  font-size: clamp(17px, 1.7vw, 20px);
+
   font-weight: 600;
+
   color: #333;
+
   margin-bottom: 8px;
 }
 
 .restaurant-desc {
-  font-size: 14px;
+  font-size: clamp(13px, 1.3vw, 15px);
+
   color: #666;
+
   margin-bottom: 8px;
 }
 
-.restaurant-location {
-  font-size: 13px;
+.restaurant-location,
+.restaurant-tel {
+  font-size: clamp(12px, 1.1vw, 14px);
+
   color: #999;
 }
 
-.restaurant-tel {
-  font-size: 13px;
-  color: #999;
-}
+/* =========================================================
+ACTIONS
+========================================================= */
 
 .actions {
   display: flex;
+
   gap: 15px;
 }
 
-.btn-secondary {
+.btn-secondary,
+.btn-primary {
   flex: 1;
-  padding: 15px;
-  background: white;
-  color: #667eea;
-  border: 2px solid #667eea;
+
+  padding: clamp(13px, 1.5vw, 17px);
+
   border-radius: 50px;
-  font-size: 16px;
+
+  font-size: clamp(14px, 1.4vw, 17px);
+
   font-weight: 600;
+
   cursor: pointer;
+
   transition: all 0.3s ease;
+}
+
+.btn-secondary {
+  background: white;
+
+  color: #667eea;
+
+  border: 2px solid #667eea;
 }
 
 .btn-secondary:hover {
@@ -525,39 +842,50 @@ h1 {
 }
 
 .btn-primary {
-  flex: 1;
-  padding: 15px;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
   color: white;
+
   border: none;
-  border-radius: 50px;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
+
   box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
+
   box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
 }
 
-/* 로딩 모달 스타일 */
+/* =========================================================
+LOADING MODAL
+========================================================= */
+
 .loading-modal {
   display: none;
+
   position: fixed;
+
   z-index: 2000;
-  left: 0;
-  top: 0;
+
+  inset: 0;
+
   width: 100%;
   height: 100%;
+
   background-color: rgba(0, 0, 0, 0.9);
+
   backdrop-filter: blur(3px);
+
   justify-content: center;
+
   align-items: center;
+
   color: #fff;
+
   font-family: "Pretendard", sans-serif;
+
+  padding: 20px;
 }
 
 .loading-content {
@@ -566,20 +894,31 @@ h1 {
 
 .loading-modal .loading-content p {
   font-family: "MaplestoryOTFBold";
-  font-size: 1.4rem; /* 원하는 크기로 조절 */
-  text-align: center; /* 가운데 정렬 */
-  margin-top: 40px; /* 스피너와 간격 조절 */
-  color: #ffffff; /* 텍스트 색상 */
+
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+
+  text-align: center;
+
+  margin-top: 40px;
+
+  color: #fff;
+
   line-height: 2rem;
 }
 
 .spinner {
-  border: 10px solid rgba(255, 255, 255, 0.2);
-  border-top: 10px solid #5036c2;
+  border: clamp(7px, 0.7vw, 10px) solid rgba(255, 255, 255, 0.2);
+
+  border-top: clamp(7px, 0.7vw, 10px) solid #5036c2;
+
   border-radius: 50%;
-  width: 100px;
-  height: 100px;
+
+  width: clamp(70px, 7vw, 100px);
+
+  height: clamp(70px, 7vw, 100px);
+
   margin: 0 auto 20px;
+
   animation: spin 1s linear infinite;
 }
 
@@ -589,135 +928,242 @@ h1 {
   }
 }
 
-#detailImg {
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-  border-radius: 10px;
-  margin-bottom: 10px;
-}
-/* 모달 내용 여백 */
-#spotDetailModal .modal-content h2 {
-  margin-bottom: 12px; /* 이름과 설명 사이 */
-}
+/* =========================================================
+★ 일반 가로형 PC
+900px 이상 + landscape
+========================================================= */
 
-#spotDetailModal .modal-content p {
-  margin-bottom: 10px; /* 각 항목 사이 */
-}
-
-#spotDetailModal .modal-content #detailTags {
-  margin: 12px 0; /* 태그와 이전 내용 사이 */
-}
-
-@media (max-width: 768px) {
-  .features,
-  .checkbox-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .main-container {
-    padding: 40px 20px;
-  }
-
-  h1 {
-    font-size: 36px;
-  }
-
-  .feature-icon {
-    font-size: 28px;
-  }
-
-  .btn {
-    padding: 15px 40px;
-    font-size: 18px;
-  }
-}
-/* 초소형 화면 (아이폰 14 프로 등 393px 이하) */
-@media (max-width: 480px) {
+@media screen and (min-width: 900px) and (orientation: landscape) {
   .page {
-    padding: 65px 15px;
+    padding: 40px;
   }
 
+  .page.active {
+    align-items: center;
+  }
+
+  /* 메인 */
+
   .main-container {
-    padding: 10px 20px;
+    width: min(80vw, 1050px);
+    min-height: calc(100dvh - 190px);
+    padding: clamp(40px, 5vh, 65px) clamp(50px, 5vw, 80px);
   }
 
   h1 {
-    font-size: 26px;
-    font-weight: 1000;
+    font-size: clamp(32px, 3vw, 52px);
   }
 
   .subtitle {
-    font-size: 18px;
-    font-weight: 1000;
+    font-size: clamp(18px, 1.5vw, 22px);
   }
 
   .description {
-    font-size: 15px;
-    line-height: 1.6;
+    font-size: clamp(16px, 1.4vw, 19px);
+
+    margin-bottom: 35px;
+  }
+
+  .features {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: clamp(15px, 1.5vw, 25px);
+  }
+
+  .feature-box {
+    padding: clamp(20px, 1vw, 28px);
+  }
+
+  .feature-icon {
+    font-size: clamp(30px, 2.5vw, 40px);
   }
 
   .feature-title {
-    font-size: 16px;
+    font-size: clamp(16px, 1.4vw, 19px);
   }
 
   .feature-desc {
-    font-size: 14px;
+    font-size: clamp(13px, 1.1vw, 15px);
   }
 
-  .btn {
-    width: 100%;
-    font-size: 15px;
-    padding: 14px 0;
-  }
+  /* 설문 */
 
   .survey-container {
-    padding: 20px;
+    width: min(92vw, 1400px);
+    max-width: 1400px;
+    padding: 35px 60px;
+  }
+
+  .survey-title {
+    font-size: clamp(32px, 2.5vw, 42px);
+    margin-bottom: 8px;
+  }
+
+  .intro {
+    font-size: clamp(15px, 1.2vw, 18px);
+    margin-bottom: 22px;
+  }
+
+  /* 문항 간 간격 축소 */
+  .question {
+    margin-bottom: 22px;
+    padding-bottom: 18px;
   }
 
   .question-title {
-    font-size: 14px;
+    font-size: clamp(17px, 1.3vw, 21px);
+    margin-bottom: 10px;
+  }
+
+  /* 첫 번째 질문 */
+  .checkbox-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  /* 나머지 질문 */
+  .options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
   }
 
   .option {
-    padding: 12px;
+    min-height: 55px;
+    padding: 10px 14px;
   }
 
   .option label {
-    font-size: 13px;
+    font-size: clamp(14px, 1.1vw, 17px);
+    line-height: 1.3;
   }
 
-  .restaurant-card {
-    padding: 15px;
+  /* 결과 */
+
+  .result-container {
+    width: min(82vw, 1200px);
   }
 
-  .restaurant-name {
-    font-size: 16px;
+  .header {
+    padding: clamp(35px, 4vh, 50px) clamp(40px, 4vw, 60px);
   }
 
-  .spot-card {
-    padding: 15px;
+  .day-section {
+    padding: clamp(25px, 3vh, 40px) clamp(30px, 3vw, 45px);
   }
 
-  .day-number {
-    width: 65px;
-    height: 50px;
-    font-size: 14px;
-  }
-
-  .day-duration {
-    font-size: 16px;
+  .restaurant-section {
+    padding: clamp(25px, 3vh, 40px) clamp(30px, 3vw, 45px);
   }
 }
 
-@media (min-width: 900px) {
-  .home-icon {
-    width: 38px;
-    height: 38px;
+/* =========================================================
+★ 세로형 대형 디스플레이
+481px ~ 1200px + portrait
+========================================================= */
+
+@media screen and (min-width: 481px) and (max-width: 1200px) and (orientation: portrait) {
+  .page {
+    padding: clamp(30px, 4vh, 60px) clamp(25px, 4vw, 60px);
   }
 
+  .main-container {
+    width: 90vw;
+
+    max-width: 950px;
+
+    padding: clamp(40px, 5vh, 70px) clamp(40px, 5vw, 70px);
+  }
+
+  h1 {
+    font-size: clamp(38px, 4.5vw, 54px);
+  }
+
+  .subtitle {
+    font-size: clamp(18px, 2.2vw, 24px);
+  }
+
+  .description {
+    font-size: clamp(16px, 1.8vw, 20px);
+
+    margin-bottom: 40px;
+  }
+
+  .features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+  }
+
+  .feature-box {
+    padding: 25px;
+  }
+
+  .feature-icon {
+    font-size: 40px;
+  }
+
+  .feature-title {
+    font-size: 18px;
+  }
+
+  .feature-desc {
+    font-size: 15px;
+  }
+
+  .btn {
+    font-size: 21px;
+
+    padding: 19px 40px;
+  }
+
+  /* 설문 */
+
+  .survey-container {
+    width: 90vw;
+
+    max-width: 850px;
+
+    padding: 45px 55px;
+  }
+
+  .survey-title {
+    font-size: 38px;
+  }
+
+  .intro {
+    font-size: 17px;
+  }
+
+  .question-title {
+    font-size: 19px;
+  }
+
+  .option {
+    min-height: 60px;
+  }
+
+  .option label {
+    font-size: 16px;
+  }
+
+  /* 결과 */
+
+  .result-container {
+    width: 90vw;
+
+    max-width: 1000px;
+  }
+}
+
+/* =========================================================
+★ 1080 × 1920 세로형
+========================================================= */
+@media screen and (min-width: 769px) {
   .page {
-    min-height: 100vh;
+    /*
+         * 상단 고정 Sidebar 공간 확보
+         */
+    padding: 6.5rem 3vw 3rem;
   }
 
   .page.active {
@@ -726,31 +1172,849 @@ h1 {
     align-items: center;
   }
 
+  /* =====================================================
+       MAIN CONTAINER
+       ===================================================== */
+
   .main-container {
-    transform: scale(1.7);
-    transform-origin: center center;
+    width: 92vw;
+    max-width: 1500px;
+
+    padding: clamp(45px, 5vh, 75px) clamp(45px, 5vw, 100px);
+
+    border-radius: clamp(20px, 2vw, 30px);
+  }
+
+  /* =====================================================
+       MAIN TITLE
+       ===================================================== */
+
+  #mainPage h1 {
+    font-size: clamp(32px, 2vw, 60px);
+
+    margin-bottom: clamp(10px, 1vw, 18px);
+  }
+
+  #mainPage .subtitle {
+    font-size: clamp(19px, 1.7vw, 25px);
+  }
+
+  #mainPage .description {
+    font-size: clamp(17px, 1.5vw, 21px);
+
+    line-height: 1.8;
+
+    padding: 0 clamp(10px, 2vw, 30px);
+
+    margin-bottom: clamp(15px, 2vh, 50px);
+  }
+
+  /* =====================================================
+       FEATURE
+       ===================================================== */
+
+  .features {
+    /*
+         * 가로 화면에서는 3열
+         */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: clamp(15px, 1.5vw, 25px);
+
+    margin-bottom: clamp(25px, 3vh, 35px);
+  }
+
+  .feature-box {
+    min-height: clamp(130px, 12vh, 180px);
+
+    padding: clamp(20px, 2vw, 32px);
+
+    border-radius: clamp(12px, 1vw, 16px);
+  }
+
+  .feature-icon {
+    font-size: clamp(34px, 3vw, 48px);
+
+    margin-bottom: clamp(8px, 1vh, 14px);
+  }
+
+  .feature-title {
+    font-size: clamp(17px, 1.5vw, 21px);
+
+    margin-bottom: 7px;
+  }
+
+  .feature-desc {
+    font-size: clamp(13px, 1.15vw, 16px);
+
+    line-height: 1.5;
+  }
+
+  /* =====================================================
+       START BUTTON
+       ===================================================== */
+
+  #mainPage .btn {
+    width: 100%;
+
+    min-height: clamp(55px, 6vh, 75px);
+
+    font-size: clamp(19px, 1.8vw, 24px);
+
+    padding: clamp(15px, 1.5vw, 22px) 40px;
+  }
+
+  /* =====================================================
+       SURVEY
+       ===================================================== */
+
+  .survey-container {
+    width: 92vw;
+
+    max-width: 1200px;
+
+    padding: clamp(40px, 4vh, 65px) clamp(45px, 5vw, 90px);
+  }
+
+  .survey-title {
+    font-size: clamp(34px, 3vw, 46px);
+  }
+
+  .intro {
+    font-size: clamp(16px, 1.4vw, 19px);
+  }
+
+  .question-title {
+    font-size: clamp(18px, 1.5vw, 22px);
+  }
+
+  .checkbox-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: clamp(10px, 1vw, 16px);
+  }
+
+  .options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: clamp(10px, 1vw, 16px);
+  }
+
+  .option {
+    min-height: clamp(60px, 6vh, 75px);
+
+    padding: clamp(14px, 1.3vw, 20px);
+  }
+
+  .option label {
+    font-size: clamp(15px, 1.2vw, 18px);
+  }
+
+  /* =====================================================
+       RESULT
+       ===================================================== */
+
+  .result-container {
+    width: 92vw;
+
+    max-width: 1400px;
+  }
+
+  .header {
+    padding: clamp(35px, 4vh, 55px) clamp(40px, 4vw, 70px);
+  }
+
+  .day-section,
+  .restaurant-section {
+    padding: clamp(25px, 3vh, 40px) clamp(30px, 3vw, 50px);
+  }
+}
+
+/* =========================================================
+   가로형 PC
+   ========================================================= */
+
+@media screen and (min-width: 769px) and (orientation: landscape) {
+  .page {
+    padding-top: 5.5rem;
+  }
+
+  .main-container {
+    width: 92vw;
+
+    max-width: 1500px;
+
+    padding: clamp(35px, 6vh, 65px) clamp(45px, 5vw, 100px);
+  }
+
+  /*
+     * 가로 화면에서 6개 기능을 3 × 2 배치
+     */
+  .features {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /*
+     * 가로형에서는 콘텐츠가 한눈에 들어오도록
+     * 기능 박스 높이를 조금 줄임
+     */
+  .feature-box {
+    min-height: clamp(120px, 17vh, 170px);
+  }
+}
+
+/* =========================================================
+   세로형 대형 화면
+   769px 이상 + portrait
+   ========================================================= */
+
+@media screen and (min-width: 769px) and (orientation: portrait) {
+  .main-container {
+    width: 92vw;
+    max-width: 1000px;
+    padding: clamp(45px, 5vh, 75px) clamp(45px, 5vw, 80px);
+  }
+
+  .features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: clamp(16px, 1.8vw, 24px);
+  }
+
+  .feature-box {
+    min-height: clamp(140px, 12vh, 190px);
+
+    padding: clamp(22px, 2.5vw, 32px);
+  }
+
+  #mainPage h1 {
+    font-size: clamp(44px, 5vw, 60px);
+  }
+
+  #mainPage .subtitle {
+    font-size: clamp(20px, 2.2vw, 26px);
+  }
+
+  #mainPage .description {
+    font-size: clamp(17px, 1.8vw, 21px);
+  }
+
+  #mainPage .btn {
+    min-height: 65px;
+
+    font-size: clamp(20px, 2vw, 25px);
   }
 
   .survey-container {
-    transform: translateY(180px) scale(1.4);
-    transform-origin: center center;
+    width: 92vw;
+
+    max-width: 950px;
+  }
+
+  .checkbox-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================================================
+★ 모바일
+========================================================= */
+
+@media screen and (max-width: 768px) {
+  .page {
+    padding: 60px 15px 40px;
+  }
+
+  .main-container {
+    width: 94vw;
+
+    padding: 30px 20px;
+
+    border-radius: 20px;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  .subtitle {
+    font-size: 18px;
+  }
+
+  .description {
+    font-size: 15px;
+
+    line-height: 1.7;
+
+    padding: 0 5px;
+
+    margin-bottom: 25px;
+  }
+
+  .features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+  }
+
+  .feature-box {
+    padding: 15px 10px;
+  }
+
+  .feature-icon {
+    font-size: 28px;
+  }
+
+  .feature-title {
+    font-size: 15px;
+  }
+
+  .feature-desc {
+    font-size: 13px;
   }
 
   .btn {
+    font-size: 17px;
+
+    padding: 15px 20px;
+  }
+
+  /* 설문 */
+
+  .survey-container {
+    width: 94vw;
+
+    padding: 25px 20px;
+
+    border-radius: 20px;
+  }
+
+  .survey-title {
+    font-size: 30px;
+  }
+
+  .intro {
+    font-size: 14px;
+  }
+
+  .question {
+    margin-bottom: 25px;
+
+    padding-bottom: 20px;
+  }
+
+  .question-title {
+    font-size: 15px;
+  }
+
+  .checkbox-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .options {
+    grid-template-columns: 1fr;
+  }
+
+  .option {
+    min-height: 50px;
+
+    padding: 12px;
+  }
+
+  .option label {
+    font-size: 13px;
+  }
+
+  /* 결과 */
+
+  .result-container {
+    width: 94vw;
+    transform: translateY(30px);
+  }
+
+  .header {
+    padding: 25px 20px;
+  }
+
+  .summary-stats {
+    gap: 20px;
+  }
+
+  .day-section,
+  .restaurant-section {
+    padding: 20px 15px;
+  }
+
+  .day-title {
+    font-size: 21px;
+  }
+
+  .day-number {
+    width: 55px;
+    height: 55px;
+
+    font-size: 15px;
+  }
+
+  .day-duration {
+    font-size: 16px;
+  }
+
+  .spot-card {
+    padding: 15px;
+  }
+
+  .spot-header {
+    align-items: flex-start;
+  }
+
+  .spot-name {
+    font-size: 18px;
+  }
+
+  .spot-description {
+    font-size: 13px;
+  }
+
+  .restaurant-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+}
+
+/* =========================================================
+★ 초소형 모바일
+========================================================= */
+
+@media screen and (max-width: 480px) {
+  .page {
+    padding: 65px 15px 35px;
+  }
+
+  .main-container {
+    width: 94vw;
+
+    padding: 22px 15px;
+  }
+
+  h1 {
+    font-size: 27px;
+
+    font-weight: 700;
+  }
+
+  .subtitle {
+    font-size: 17px;
+
+    font-weight: 700;
+  }
+
+  .description {
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    margin-bottom: 20px;
+  }
+
+  .features {
+    gap: 8px;
+  }
+
+  .feature-box {
+    padding: 13px 8px;
+
+    border-radius: 9px;
+  }
+
+  .feature-icon {
+    font-size: 26px;
+
+    margin-bottom: 7px;
+  }
+
+  .feature-title {
+    font-size: 14px;
+  }
+
+  .feature-desc {
+    font-size: 12px;
+  }
+
+  .btn {
+    font-size: 15px;
+
+    padding: 14px 10px;
+  }
+
+  /* 설문 */
+
+  .survey-container {
+    padding: 20px 15px;
+  }
+
+  .survey-title {
+    font-size: 27px;
+  }
+
+  .intro {
+    font-size: 13px;
+  }
+
+  .question-title {
+    font-size: 14px;
+  }
+
+  .question-number {
+    width: 26px;
+    height: 26px;
+
+    font-size: 12px;
+
+    margin-right: 7px;
+  }
+
+  .checkbox-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 8px;
+  }
+
+  .option {
+    min-height: 48px;
+
+    padding: 10px;
+  }
+
+  .option input[type="checkbox"],
+  .option input[type="radio"] {
+    width: 17px;
+    height: 17px;
+
+    margin-right: 8px;
+  }
+
+  .option label {
+    font-size: 12px;
+  }
+
+  /* 결과 */
+
+  .result-container {
+    transform: translateY(30px);
+  }
+
+  .summary-stats {
+    gap: 15px;
+  }
+
+  .stat-number {
+    font-size: 24px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+  }
+
+  .day-title {
+    font-size: 19px;
+  }
+
+  .day-number {
+    width: 50px;
+    height: 50px;
+
+    margin-right: 10px;
+
+    font-size: 14px;
+  }
+
+  .spot-header {
+    flex-direction: column;
+
+    gap: 8px;
+  }
+
+  .spot-duration {
+    align-self: flex-start;
+  }
+
+  .actions {
+    gap: 10px;
+  }
+}
+
+/* =========================================================
+   1080 × 1920 등 대형 세로 디스플레이
+   ========================================================= */
+@media screen and (min-width: 1000px) and (max-width: 1200px) and (min-height: 1600px) and (orientation: portrait) {
+  #mainPage .main-container {
+    width: 92vw;
+    max-width: 1000px;
+    min-height: calc(80dvh - 250px);
+    padding: 85px 70px;
+
+    /* 내부 전체 중앙 배치 */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  #mainPage h1 {
+    font-size: 58px;
+  }
+
+  #mainPage .subtitle {
+    font-size: 24px;
+  }
+
+  #mainPage .description {
+    font-size: 20px;
+    line-height: 1.9;
+    margin-bottom: 45px;
+  }
+
+  #mainPage .features {
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 35px;
+  }
+
+  #mainPage .feature-box {
+    min-height: 170px;
+    padding: 28px;
+  }
+
+  #mainPage .feature-icon {
+    font-size: 44px;
+  }
+
+  #mainPage .feature-title {
+    font-size: 20px;
+  }
+
+  #mainPage .feature-desc {
+    font-size: 16px;
+  }
+
+  #mainPage .btn {
+    min-height: 70px;
+    font-size: 24px;
+  }
+
+  .survey-container {
+    width: 92vw;
+    max-width: 1000px;
+
+    padding: 70px 70px;
+  }
+
+  .back-link {
+    font-size: 22px;
+    margin-bottom: 30px;
+  }
+
+  .survey-title {
+    font-size: 50px;
+    margin-bottom: 15px;
+  }
+
+  .intro {
+    font-size: 22px;
+    line-height: 1.7;
+    margin-bottom: 45px;
+  }
+
+  .question {
+    margin-bottom: 40px;
+    padding-bottom: 30px;
+  }
+
+  .question-title {
+    font-size: 28px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+
+  .question-number {
+    width: 42px;
+    height: 42px;
+
+    font-size: 20px;
+    margin-right: 14px;
+  }
+
+  /* 6개 선택지 → 3 × 2 */
+  .checkbox-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  /* 3개 선택지 → 3 × 1 */
+  .options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .option {
+    min-height: 80px;
+    padding: 18px 20px;
+
+    border-radius: 14px;
+    border-width: 2px;
+  }
+
+  .option input[type="checkbox"],
+  .option input[type="radio"] {
+    width: 26px;
+    height: 26px;
+    margin-right: 15px;
+  }
+
+  .option label {
+    font-size: 21px;
+    line-height: 1.4;
+  }
+}
+
+/* =========================================================
+★ 1920 × 1080급 대형 가로 화면
+========================================================= */
+@media screen and (min-width: 1400px) and (orientation: landscape) {
+  .page {
+    padding: 50px;
+  }
+
+  /* ========================================
+       메인 화면
+       ======================================== */
+
+  .main-container {
+    width: min(72vw, 1250px);
+    padding: 65px 80px;
+
+    /* 컨테이너 내부 요소 중앙 배치 */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 54px;
+  }
+
+  .subtitle {
+    font-size: 22px;
+  }
+
+  .description {
+    font-size: 19px;
+    margin-bottom: 40px;
+  }
+
+  .features {
+    gap: 22px;
     width: 100%;
   }
 
+  .feature-box {
+    padding: 28px;
+  }
+
+  .feature-icon {
+    font-size: 42px;
+  }
+
+  .feature-title {
+    font-size: 19px;
+  }
+
+  .feature-desc {
+    font-size: 15px;
+  }
+
+  /* ========================================
+       설문
+       ======================================== */
+
+  .survey-container {
+    width: min(88vw, 1500px);
+    max-width: 1500px;
+
+    /* 기존 위치에서 조금 아래로 */
+    transform: translateY(20px);
+  }
+
+  .survey-title {
+    font-size: 42px;
+    margin-bottom: 8px;
+  }
+
+  .intro {
+    font-size: 18px;
+    margin-bottom: 20px;
+  }
+
+  .question {
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+  }
+
+  .question-title {
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+
+  /* 6개 선택지 → 4 + 2 */
+  .checkbox-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  /* 선택지 가로 배치 */
+  .options {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .option {
+    min-height: 58px;
+    padding: 10px 15px;
+  }
+
+  .option label {
+    font-size: 20px;
+  }
+
+  /* ========================================
+       결과
+       ======================================== */
+
   .result-container {
-    transform: translateY(180px) scale(1.1);
-    transform-origin: center center;
+    width: min(78vw, 1350px);
+
+    /* 사이드바와 겹치지 않도록 전체 결과창을 아래로 이동 */
+    transform: translateY(40px);
   }
 
-  .loading-content {
-    transform: translateY(80px) scale(1.8);
-    transform-origin: center center;
+  .header {
+    padding: 45px 60px;
   }
 
-  .spot-detail-modal .modal-content {
-    transform: scale(1.4);
+  .day-section,
+  .restaurant-section {
+    padding: 35px 45px;
   }
 }
